@@ -13,6 +13,15 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
   {
+    version: "1.15.1",
+    fecha: "2026-12-06",
+    titulo: "Guías de lo nuevo",
+    cambios: [
+      "Guías cortas en Ventas, Clientes, Productos y Mi negocio con todo lo nuevo de diciembre.",
+      "El sistema registra qué pantallas se usan, cuánto tarda en cargar y los errores, para detectar dónde se complica y mejorarlo. Sin montos ni datos de tus clientes.",
+    ],
+  },
+  {
     version: "1.14.0",
     fecha: "2026-12-06",
     titulo: "Puntos de venta, caja del mostrador y retenciones",
