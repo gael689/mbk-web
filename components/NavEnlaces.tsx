@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "@/content/iconos";
-import { MENU, type GrupoMenu, type ItemMenu } from "@/content/menu";
+import { MENU, MENU_DIRECTO, type GrupoMenu, type ItemMenu } from "@/content/menu";
 import { NOVEDADES } from "@/content/modulos";
 import { VERSION_ACTUAL } from "@/content/versiones";
 import { Desplegable, MenuPrincipal } from "./Desplegable";
@@ -79,6 +79,13 @@ export function NavEnlaces() {
           <Panel grupo={g} />
         </Desplegable>
       ))}
+      {MENU_DIRECTO.map((d) => (
+        <li key={d.href}>
+          <Link href={d.href} className="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[0.98rem] font-semibold hover:bg-blue-soft">
+            {d.t}
+          </Link>
+        </li>
+      ))}
     </MenuPrincipal>
   );
 }
@@ -115,6 +122,13 @@ export function ContenidoMenuMovil() {
               ) : null}
             </ul>
           </details>
+        </li>
+      ))}
+      {MENU_DIRECTO.map((d) => (
+        <li key={d.href}>
+          <Link href={d.href} className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-semibold hover:bg-blue-soft">
+            {d.t}
+          </Link>
         </li>
       ))}
     </ul>

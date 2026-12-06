@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Calculator, CalendarDays, CircleHelp, ClipboardList, FileSpreadsheet, GraduationCap, HandCoins, Heart, Landmark, MapPin, Package, Play, Rocket, ScanLine, Shirt, Store, Tag, Wallet, type LucideIcon } from "./iconos";
+import { BarChart3, BookOpen, Calculator, CalendarDays, CircleHelp, ClipboardList, FileSpreadsheet, GraduationCap, HandCoins, Heart, Landmark, MapPin, Package, Play, Rocket, ScanLine, Shirt, Store, Tag, Users, Wallet, type LucideIcon } from "./iconos";
 import type { Tono } from "./modulos";
 import { RUBROS } from "./rubros";
 import { YOUTUBE_URL, tiendaHref } from "./site";
@@ -76,3 +76,7 @@ export const MENU: GrupoMenu[] = [
     ],
   },
 ];
+
+/** Enlaces sueltos del menú (sin desplegable), a la derecha de los grupos. */
+// Vacío hasta que se confirmen los precios (antes: Planes). La página está guardada en content/planes.ts.
+export const MENU_DIRECTO: { href: string; t: string }[] = [];

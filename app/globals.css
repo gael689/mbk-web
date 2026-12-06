@@ -41,7 +41,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -367,7 +367,12 @@ main > section:not(#inicio) {
  * la primera sección deja lugar para que su contenido no quede tapado. Fuera de la píldora, el
  * encabezado deja pasar los clics a lo que hay debajo. */
 :root {
-  --alto-cabecera: 5rem;
+  --alto-cabecera: 5.5rem;
+}
+@media (min-width: 1024px) {
+  :root {
+    --alto-cabecera: 6rem;
+  }
 }
 main {
   margin-top: calc(-1 * var(--alto-cabecera));
@@ -409,14 +414,6 @@ main > :first-child::before {
     0 18px 40px -24px rgb(0 0 0 / 0.45),
     inset 0 0 0 1px rgb(255 255 255 / 0.6),
     0 0 0 1px rgb(10 10 10 / 0.05);
-  will-change: opacity, transform;
-  transition:
-    opacity 0.3s ease,
-    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.cabecera[data-arriba] .cabecera-pildora::before {
-  opacity: 0;
-  transform: scale(1.025, 0.92);
 }
 @media (min-width: 1024px) {
   .cabecera-pildora {
