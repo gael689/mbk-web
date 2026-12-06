@@ -13,6 +13,48 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
   {
+    version: "1.14.0",
+    fecha: "2026-12-06",
+    titulo: "Puntos de venta, caja del mostrador y retenciones",
+    cambios: [
+      "Puntos de venta (feria, showroom, eventos): cada venta y gasto en su punto, y cuánto dejó cada uno en el mes.",
+      "Para una feria anotás qué te llevás y al volver ves cuánto vendiste y cuánto queda, sin separar el stock.",
+      "Caja del mostrador: se abre con el cambio inicial y al cerrar dice si está justa, si sobra o si falta.",
+      "Desde el mostrador se busca o se crea un cliente y se le cobra lo que debe.",
+      "Retenciones (Ingresos Brutos, Ganancias, IVA y otras): en la venta ves cuánto te van a entrar, y el detalle del mes sale en Excel para tu contador.",
+    ],
+  },
+  {
+    version: "1.13.0",
+    fecha: "2026-12-06",
+    titulo: "Cobros juntos, agenda de turnos y tu propio Excel",
+    cambios: [
+      "Cobrar varias ventas de una vez: todo lo que debe un cliente o el monto que te pagó.",
+      "«Me deben»: quién te debe, cuánto y desde cuándo, con recordatorio por WhatsApp.",
+      "Agenda de turnos por día y por semana, con recordatorio por WhatsApp.",
+      "Importar tu propio Excel de stock, con precio y categoría, eligiendo las columnas.",
+      "Categorías más fáciles: sugeridas al escribir y renombrables en todos los productos.",
+      "Buscador de clientes en los turnos y precio unitario en la orden de trabajo.",
+    ],
+  },
+  {
+    version: "1.12.0",
+    fecha: "2026-11-25",
+    titulo: "Cobros en partes y modo mostrador",
+    cambios: [
+      "Cobros y pagos en partes, con lo que falta cobrar en la agenda de plata del Inicio.",
+      "Modo mostrador para que tu equipo cargue ventas sin ver el resto del negocio.",
+      "Repetir una venta, actualizar precios por porcentaje y recordar un cobro por WhatsApp.",
+      "Cantidades con decimales, clientes con razón social y un resumen de tu semana los lunes.",
+    ],
+  },
+  {
+    version: "1.11.0",
+    fecha: "2026-11-11",
+    titulo: "Tu Caja en el Inicio",
+    cambios: ["La plata de cada medio de pago, a la vista apenas entrás.", "El sistema carga más rápido."],
+  },
+  {
     version: "1.10.0",
     fecha: "2026-11-01",
     titulo: "Variantes, códigos de barras y órdenes de trabajo",

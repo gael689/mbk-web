@@ -1,4 +1,3 @@
-import { PLANES, pesos } from "./planes";
 /* Respuestas completas y citables: se muestran en la página y alimentan el
  * JSON-LD FAQPage. Cada una se entiende sola, sin el resto de la web.
  * Reglas: sin precios, sin números ni casos inventados, y lo que todavía no
@@ -46,7 +45,7 @@ export const FAQ = [
   },
   {
     q: "¿Cuánto sale?",
-    a: `Hay dos planes: solo el sistema, a ${pesos(PLANES[0].mensual)} por mes, o el sistema con el acompañamiento de nuestro equipo, a ${pesos(PLANES[1].mensual)} por mes. Pagando el año son 12 meses al precio de 10, y probás 14 días sin tarjeta. Todo el detalle está en la página de planes.`,
+    a: "El precio depende de cómo lo uses: solo el sistema, o el sistema con el acompañamiento de nuestro equipo. Escribinos por WhatsApp o dejá tus datos en el formulario y te armamos una propuesta según tu negocio. Si querés verlo antes de decidir, podés pedir una demo.",
   },
   {
     q: "¿Tengo que contratar la consultoría?",

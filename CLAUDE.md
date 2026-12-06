@@ -4,7 +4,7 @@
 
 Web pública de MBK (www.mbk.com.ar), cliente de Gael. **Todo el detalle está en `README.md`**: variables de entorno, TODO de Belén, deploy y verificación. Reglas duras:
 
-- Precios **solo** en `/planes`, y todos salen de `content/planes.ts` (Gael pidió la página el 06/12/2026; los números esperan el OK de Belén: no publicar con `PRECIOS_CONFIRMADOS = false`). Nada inventado (testimonios, números, clientes). El único crédito a Gael es "Desarrollado por Gael González" en el footer.
+- Sin precios ni "planes" publicados (06/12/2026: Gael pidió sacarlos hasta confirmar precios; la página quedó guardada sin ruta en `content/planes.ts` y `components/Planes.tsx`). Nada inventado (testimonios, números, clientes). El único crédito a Gael es "Desarrollado por Gael González" en el footer.
 - El WhatsApp de Belén (+54 9 2954 36-2919) es **público** y vive en `content/site.ts` (`NEXT_PUBLIC_WHATSAPP_NUMBER` lo pisa); el de la propuesta es de Gael y no se usa.
 - Un solo dominio canónico: `SITE_URL` en `content/site.ts`, **`https://www.mbk.com.ar`** (decidido 06/10/2026; el dominio raíz redirige 308). El host que sirve, no el que redirige.
 - Formulario y medición van al Supabase del sistema (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, solo servidor). La web no lee esas tablas: solo llama a `submit_web_lead` y `track_web_event`.

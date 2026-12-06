@@ -60,7 +60,6 @@ export const MENU: GrupoMenu[] = [
       { href: "/planillas", t: "Planillas de Excel", Icon: FileSpreadsheet, tono: "orange" },
       { href: tiendaHref(), t: "Tienda de planillas", Icon: Store, tono: "blue", externo: true, track: "clic_tienda" },
       { href: "/bahia-blanca", t: "MBK en Bahía Blanca", Icon: MapPin, tono: "violet" },
-      { href: "/planes#profesionales", t: "Para contadores y administradores", Icon: Users, tono: "blue", nuevo: true },
     ],
   },
   {
@@ -79,4 +78,5 @@ export const MENU: GrupoMenu[] = [
 ];
 
 /** Enlaces sueltos del menú (sin desplegable), a la derecha de los grupos. */
-export const MENU_DIRECTO: { href: string; t: string }[] = [{ href: "/planes", t: "Planes" }];
+// Vacío hasta que se confirmen los precios (antes: Planes). La página está guardada en content/planes.ts.
+export const MENU_DIRECTO: { href: string; t: string }[] = [];
