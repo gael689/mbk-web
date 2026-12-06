@@ -1,3 +1,4 @@
+import { PLANES, PRECIOS_CONFIRMADOS } from "@/content/planes";
 import { FAQ } from "@/content/faq";
 import { HERRAMIENTAS } from "@/content/herramientas";
 import { SERVICIOS_CONSULTORIA } from "@/content/consultoria";
@@ -79,6 +80,10 @@ export function JsonLd() {
         publisher: { "@id": org },
         creator: { "@id": persona },
         audience: { "@type": "Audience", audienceType: "Emprendedores y pymes" },
+        // Precio solo cuando Belén lo confirme (content/planes.ts)
+        ...(PRECIOS_CONFIRMADOS
+          ? { offers: PLANES.map((p) => ({ "@type": "Offer", name: p.nombre, price: p.mensual, priceCurrency: "ARS", url: `${SITE_URL}/planes` })) }
+          : {}),
         featureList: [
           "Registro de ventas y cobros",
           "Caja por medio de pago",

@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Calculator, CalendarDays, CircleHelp, ClipboardList, FileSpreadsheet, GraduationCap, HandCoins, Heart, Landmark, MapPin, Package, Play, Rocket, ScanLine, Shirt, Store, Tag, Wallet, type LucideIcon } from "./iconos";
+import { BarChart3, BookOpen, Calculator, CalendarDays, CircleHelp, ClipboardList, FileSpreadsheet, GraduationCap, HandCoins, Heart, Landmark, MapPin, Package, Play, Rocket, ScanLine, Shirt, Store, Tag, Users, Wallet, type LucideIcon } from "./iconos";
 import type { Tono } from "./modulos";
 import { RUBROS } from "./rubros";
 import { YOUTUBE_URL, tiendaHref } from "./site";
@@ -60,6 +60,7 @@ export const MENU: GrupoMenu[] = [
       { href: "/planillas", t: "Planillas de Excel", Icon: FileSpreadsheet, tono: "orange" },
       { href: tiendaHref(), t: "Tienda de planillas", Icon: Store, tono: "blue", externo: true, track: "clic_tienda" },
       { href: "/bahia-blanca", t: "MBK en Bahía Blanca", Icon: MapPin, tono: "violet" },
+      { href: "/planes#profesionales", t: "Para contadores y administradores", Icon: Users, tono: "blue", nuevo: true },
     ],
   },
   {
@@ -76,3 +77,6 @@ export const MENU: GrupoMenu[] = [
     ],
   },
 ];
+
+/** Enlaces sueltos del menú (sin desplegable), a la derecha de los grupos. */
+export const MENU_DIRECTO: { href: string; t: string }[] = [{ href: "/planes", t: "Planes" }];
