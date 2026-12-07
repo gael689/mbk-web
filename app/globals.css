@@ -94,6 +94,10 @@ main > section:not(#inicio) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+/* Al ir a un ancla (IrAlAncla) se dibuja todo, para que la posición sea la real. */
+html.ancla main > section:not(#inicio) {
+  content-visibility: visible;
+}
 
 @layer components {
   .wrap {

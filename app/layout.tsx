@@ -6,6 +6,7 @@ import { Cookies } from "@/components/Cookies";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Interacciones } from "@/components/Interacciones";
+import { IrAlAncla } from "@/components/IrAlAncla";
 import { WhatsAppFlotante } from "@/components/WhatsAppFlotante";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_SUFFIX, SITE_TITLE, SITE_URL } from "@/content/site";
 import "./globals.css";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <WhatsAppFlotante />
         <Interacciones />
+        <IrAlAncla />
         <Cookies />
         {/* Medición propia: cuenta visitas solo si la persona aceptó la medición. */}
         <MedicionPaginas />
