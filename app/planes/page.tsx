@@ -21,7 +21,7 @@ export default function PlanesPagina() {
             Dos formas de usar el <span className="hl">Sistema MBK</span>
           </>
         }
-        bajada="Solo el sistema, o el sistema con nuestro equipo. Te armamos la propuesta según tu negocio."
+        bajada="Solo el sistema, o el sistema con nuestro equipo. Probalo 14 días gratis, sin tarjeta."
       />
       <TarjetasPlanes />
       <PreguntasPlanes />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SIGNUP_URL, TRIAL_DAYS } from "@/content/site";
 import { ArrowRight } from "@/content/iconos";
 import { Manchas } from "./Decoracion";
 import { EscenaSistema } from "./EscenaSistema";
@@ -25,16 +26,16 @@ export function Hero() {
             lugar, desde el celular. Lo creó Belén Klundt, economista de Bahía Blanca.
           </p>
           <div className="rise order-3 mt-6 flex flex-col gap-3 sm:flex-row lg:mt-8" style={{ ["--d" as string]: "0.3s" }}>
-            <Link href="/?demo=1#probar" className="btn btn-pink">
-              Solicitar demo
+            <a href={SIGNUP_URL} className="btn btn-pink" data-track="clic_prueba_gratis">
+              Probá gratis {TRIAL_DAYS} días
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
-            <Link href="/sistema" className="btn btn-line">
-              Ver cómo funciona
+            </a>
+            <Link href="/?demo=1#probar" className="btn btn-line">
+              Solicitar demo
             </Link>
           </div>
           <p className="rise order-4 mt-4 font-semibold text-ink/80" style={{ ["--d" as string]: "0.38s" }}>
-            Te mostramos el sistema funcionando. Sin compromiso.
+            Creás tu cuenta en un minuto, sin tarjeta, y te guiamos paso a paso.
           </p>
         </div>
 
