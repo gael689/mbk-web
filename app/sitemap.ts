@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, lastModified: F.home },
     { url: `${SITE_URL}/sistema`, lastModified: F.sistema },
+    { url: `${SITE_URL}/planes`, lastModified: F.planes },
     { url: `${SITE_URL}/consultoria`, lastModified: F.consultoria },
     { url: `${SITE_URL}/planillas`, lastModified: F.planillas },
     { url: `${SITE_URL}/preguntas`, lastModified: F.preguntas },

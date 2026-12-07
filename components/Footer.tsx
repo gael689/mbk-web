@@ -52,6 +52,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/planes" className={enlace}>
+                  Planes
+                </Link>
+              </li>
+              <li>
                 <Link href="/consultoria" className={enlace}>
                   Consultoría
                 </Link>

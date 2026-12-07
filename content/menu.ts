@@ -78,5 +78,5 @@ export const MENU: GrupoMenu[] = [
 ];
 
 /** Enlaces sueltos del menú (sin desplegable), a la derecha de los grupos. */
-// Vacío hasta que se confirmen los precios (antes: Planes). La página está guardada en content/planes.ts.
-export const MENU_DIRECTO: { href: string; t: string }[] = [];
+// Planes, sin precios (07/12/2026).
+export const MENU_DIRECTO: { href: string; t: string }[] = [{ href: "/planes", t: "Planes" }];
