@@ -18,6 +18,9 @@ export const SITE_DESCRIPTION =
 /* ── Enlaces externos ───────────────────────────────────────────────────── */
 export const SYSTEM_URL = "https://mbksistema.com.ar";
 export const LOGIN_URL = `${SYSTEM_URL}/login`;
+/** Prueba gratis (v1.16 del sistema): alta propia con 14 días. */
+export const SIGNUP_URL = `${SYSTEM_URL}/registro`;
+export const TRIAL_DAYS = 14;
 export const TERMS_URL = `${SYSTEM_URL}/terminos`;
 export const PRIVACY_URL = `${SYSTEM_URL}/privacidad`;
 

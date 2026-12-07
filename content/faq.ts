@@ -45,7 +45,7 @@ export const FAQ = [
   },
   {
     q: "¿Cuánto sale?",
-    a: "El precio depende de cómo lo uses: solo el sistema, o el sistema con el acompañamiento de nuestro equipo. Escribinos por WhatsApp o dejá tus datos en el formulario y te armamos una propuesta según tu negocio. Si querés verlo antes de decidir, podés pedir una demo.",
+    a: "El precio depende de cómo lo uses: solo el sistema, o el sistema con el acompañamiento de nuestro equipo. Escribinos por WhatsApp o dejá tus datos en el formulario y te armamos una propuesta según tu negocio. Si querés verlo antes de decidir, podés probarlo 14 días gratis, sin tarjeta, o pedir una demo.",
   },
   {
     q: "¿Tengo que contratar la consultoría?",
