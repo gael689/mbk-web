@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, Check, Users } from "@/content/iconos";
+import { ArrowRight, Check } from "@/content/iconos";
 import { TONO } from "@/content/modulos";
-import { CONDICIONES, EXTRAS, MESES_PAGO_ANUAL, PLANES, PREGUNTAS_PLANES, PROFESIONALES, pesos } from "@/content/planes";
-import { whatsappUrl } from "@/content/site";
-import { EncabezadoSeccion, OrbIcono } from "./Piezas";
+import { COMO_EMPEZAR, PLANES, PREGUNTAS_PLANES } from "@/content/planes";
+import { EncabezadoSeccion } from "./Piezas";
 
-/* Página de planes: dos tarjetas, extras y condiciones en tildes, profesionales y tres preguntas. Poco texto. */
+/* Página de planes SIN precios: dos tarjetas con lo que incluye cada una, cómo se llega a la propuesta
+ * y preguntas cortas. Poco texto. */
 export function TarjetasPlanes() {
   return (
     <section className="section pt-0" aria-label="Planes">
@@ -13,7 +13,6 @@ export function TarjetasPlanes() {
         <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
           {PLANES.map((p, i) => {
             const t = p.destacado ? TONO.pink : TONO.blue;
-            const anual = p.mensual * MESES_PAGO_ANUAL;
             return (
               <div
                 key={p.id}
@@ -27,13 +26,6 @@ export function TarjetasPlanes() {
                 ) : null}
                 <h2 className="text-[1.6rem] font-extrabold leading-tight tracking-tight">{p.nombre}</h2>
                 <p className="mt-1 font-semibold">{p.frase}</p>
-                <p className="mt-5 flex items-baseline gap-1.5">
-                  <span className="text-[2.6rem] font-extrabold leading-none tracking-tight">{pesos(p.mensual)}</span>
-                  <span className="font-semibold text-muted">por mes</span>
-                </p>
-                <p className="mt-1 text-[0.95rem] text-muted">
-                  o {pesos(anual)} por año ({pesos(Math.round(anual / 12))} por mes)
-                </p>
                 <ul className="mb-auto mt-6 space-y-2.5">
                   {p.incluye.map((x) => (
                     <li key={x} className="flex items-start gap-2.5">
@@ -51,63 +43,16 @@ export function TarjetasPlanes() {
           })}
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-4xl gap-5 md:grid-cols-2">
-          <div data-reveal className="card p-6">
-            <h3 className="text-[1.15rem] font-extrabold">Se suma a cualquier plan</h3>
-            <ul className="mt-3 divide-y divide-line">
-              {EXTRAS.map((e) => (
-                <li key={e.t} className="flex items-center justify-between gap-3 py-2.5">
-                  <span>{e.t}</span>
-                  <span className="whitespace-nowrap font-bold">{e.precio ? `${pesos(e.precio)}/mes` : e.nota}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div data-reveal style={{ transitionDelay: "90ms" }} className="card p-6">
-            <h3 className="text-[1.15rem] font-extrabold">Sin letra chica</h3>
-            <ul className="mt-3 space-y-2.5">
-              {CONDICIONES.map((c) => (
-                <li key={c} className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-green-strong" aria-hidden="true" />
-                  <span>{c}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Profesionales() {
-  return (
-    <section id="profesionales" className="section bg-violet-soft" aria-labelledby="t-profesionales">
-      <div className="wrap grid items-center gap-8 md:grid-cols-[1fr_1.1fr]">
-        <div data-reveal>
-          <OrbIcono Icon={Users} tono="violet" size={64} />
-          <h2 id="t-profesionales" className="h2 mt-5">{PROFESIONALES.titulo}</h2>
-          <p className="lead mt-4">{PROFESIONALES.bajada}</p>
-        </div>
-        <div data-reveal style={{ transitionDelay: "90ms" }} className="card p-6">
-          <ul className="space-y-3">
-            {PROFESIONALES.puntos.map((x) => (
-              <li key={x} className="flex items-start gap-2.5 text-[1.05rem]">
-                <Check className="mt-0.5 h-5 w-5 shrink-0 text-violet-strong" aria-hidden="true" />
-                <span>{x}</span>
+        <div data-reveal className="card mx-auto mt-8 max-w-4xl p-6">
+          <h3 className="text-[1.15rem] font-extrabold">¿Cómo se arma el precio?</h3>
+          <ul className="mt-3 space-y-2.5">
+            {COMO_EMPEZAR.map((c) => (
+              <li key={c} className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-green-strong" aria-hidden="true" />
+                <span>{c}</span>
               </li>
             ))}
           </ul>
-          <a
-            href={whatsappUrl("Hola! Soy contador/a o administrador/a y quiero saber cómo sumar a mis clientes a MBK.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track="clic_profesionales"
-            className="btn btn-ink mt-6"
-          >
-            {PROFESIONALES.cta}
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </a>
         </div>
       </div>
     </section>

@@ -1,28 +1,21 @@
-/* Planes y precios de MBK (web). PROPUESTA: Gael pidió la página el 06/12/2026; los números salen de
- * ../mbk/propuesta-precios.md y de ../mbk/estrategia-precios-dic-2026.md y **no se publican hasta que
- * Belén los confirme**. Todo número de la web sale de acá. */
-
-export const PRECIOS_CONFIRMADOS = false;
+/* Planes de MBK (web), SIN precios: Gael pidió el 07/12/2026 la página de planes pero sin precio.
+ * Los números propuestos están en ../mbk/estrategia-precios-dic-2026.md y no se publican hasta que Gael y
+ * Belén los confirmen. Solo se afirma lo que el sistema ya hace y lo que la web ya dice del acompañamiento
+ * (sin frecuencias ni reuniones, sin prueba gratis, sin descuentos, sin usuarios de empleado). */
 
 export type Plan = {
   id: string;
   nombre: string;
-  /** Precio por mes en pesos. */
-  mensual: number;
   frase: string;
   incluye: string[];
   destacado?: string;
   cta: { texto: string; href: string };
 };
 
-/** Pago anual: 12 meses al precio de 10. */
-export const MESES_PAGO_ANUAL = 10;
-
 export const PLANES: Plan[] = [
   {
     id: "sistema",
     nombre: "Sistema",
-    mensual: 30000,
     frase: "Todo el sistema, para vos.",
     incluye: [
       "Ventas, cobros y cuenta corriente",
@@ -31,57 +24,36 @@ export const PLANES: Plan[] = [
       "Caja por medio de pago",
       "Turnos con recordatorio por WhatsApp",
       "Órdenes de trabajo y modo mostrador",
-      "Tutoriales y ayuda por WhatsApp",
+      "Tutoriales en video y ayuda por WhatsApp",
     ],
-    cta: { texto: "Probarlo", href: "/?demo=1#probar" },
+    cta: { texto: "Solicitar demo", href: "/?demo=1#probar" },
   },
   {
     id: "acompanamiento",
     nombre: "Sistema + acompañamiento",
-    mensual: 55000,
-    frase: "El sistema y Belén mirando tus números.",
+    frase: "Belén y su equipo, a tu lado.",
     incluye: [
       "Todo lo del plan Sistema",
-      "Una reunión por mes con el equipo de MBK",
-      "Revisión de costos y precios",
-      "Lectura del resultado y metas del mes",
-      "Respuesta prioritaria por WhatsApp",
+      "Nuestro equipo ve tu negocio desde el panel de asesoría",
+      "Te acompaña a entender tus números y a decidir",
+      "La forma se arma con vos, según tu negocio",
     ],
     destacado: "Recomendado",
-    cta: { texto: "Quiero acompañamiento", href: "/?acomp=1#probar" },
+    cta: { texto: "Solicitar demo con acompañamiento", href: "/?acomp=1&demo=1#probar" },
   },
 ];
 
-/** Lo que se suma a cualquier plan, por mes. */
-export const EXTRAS: { t: string; precio: number | null; nota?: string }[] = [
-  { t: "Otro negocio o sucursal", precio: 15000 },
-  { t: "Usuario para un empleado", precio: 5000 },
-  { t: "Factura electrónica", precio: null, nota: "Próximamente" },
+/** Cómo se llega al precio, en vez del precio. */
+export const COMO_EMPEZAR: string[] = [
+  "Pedís una demo y te mostramos el sistema con tu rubro.",
+  "Te armamos una propuesta según tu negocio y cómo lo quieras usar.",
+  "Lo usás desde el celular o la computadora, sin instalar nada.",
 ];
-
-export const CONDICIONES: string[] = [
-  "Probás 14 días sin tarjeta.",
-  "Pagando el año, 12 meses al precio de 10.",
-  "Recomendás a alguien: las dos tienen 50 % off un mes.",
-  "Sin permanencia: das de baja cuando quieras y tus datos se descargan a Excel.",
-];
-
-export const PROFESIONALES = {
-  titulo: "¿Sos contador o administrador?",
-  bajada: "Sumá a tus clientes al sistema: ellos ordenan el día a día y vos recibís los números listos.",
-  puntos: [
-    "Panel propio para ver a todos tus clientes en un lugar",
-    "Comisión mensual por cada cliente que sume",
-    "Capacitación para vos y tu equipo",
-    "Sin costo para el estudio",
-  ],
-  cta: "Quiero ser profesional MBK",
-};
 
 export const PREGUNTAS_PLANES: { q: string; a: string }[] = [
-  { q: "¿Qué pasa cuando terminan los 14 días?", a: "Te escribimos para ver cómo te fue. Si no seguís, la cuenta queda en solo lectura: tus datos no se borran." },
-  { q: "¿Puedo cambiar de plan?", a: "Sí, cuando quieras, de un mes para el otro." },
-  { q: "¿Los precios aumentan?", a: "Se revisan cada tres meses y te avisamos con un mes de anticipación." },
+  {
+    q: "¿Cuánto sale?",
+    a: "Depende de cómo lo uses: solo el sistema o con el acompañamiento de nuestro equipo. Escribinos por WhatsApp o pedí una demo y te armamos una propuesta según tu negocio.",
+  },
+  { q: "¿Necesito instalar algo?", a: "No. El sistema funciona desde el navegador, en el celular o en la computadora." },
 ];
-
-export const pesos = (n: number) => `$${n.toLocaleString("es-AR")}`;
