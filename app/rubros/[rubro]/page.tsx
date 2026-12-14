@@ -169,7 +169,7 @@ export default async function RubroPagina({ params }: PageProps<"/rubros/[rubro]
       </section>
 
       <Actualizado fecha={ULTIMA_MODIFICACION.rubros} />
-      <CtaCierre titulo={`¿Querés ver cómo queda en ${r.tuNegocio}?`} texto="Dejanos tus datos y te mostramos el sistema funcionando con un ejemplo de tu rubro. Sin compromiso." />
+      <CtaCierre titulo={`¿Querés ver cómo queda en ${r.tuNegocio}?`} texto="Probalo 14 días gratis, sin tarjeta, o escribinos y te lo mostramos con un ejemplo de tu rubro." />
       <JsonLdRubro ruta={ruta} nombre={r.nombre} descripcion={r.descripcion} />
       <JsonLdPreguntas ruta={ruta} preguntas={r.faq} />
       <JsonLdMigasN

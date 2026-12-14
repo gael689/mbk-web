@@ -129,7 +129,7 @@ export default function BahiaBlanca() {
       />
 
       <Actualizado fecha={ULTIMA_MODIFICACION.bahiaBlanca} />
-      <CtaCierre titulo="¿Tenés un negocio en Bahía Blanca?" texto="Contanos qué querés resolver y te escribimos por WhatsApp. Sin compromiso." />
+      <CtaCierre titulo="¿Tenés un negocio en Bahía Blanca?" texto="Probá el sistema 14 días gratis, sin tarjeta, o escribinos por WhatsApp y te contamos." />
       <JsonLdPreguntas ruta="/bahia-blanca" preguntas={PREGUNTAS} />
       <JsonLdMigasN migas={[{ nombre: "Bahía Blanca", ruta: "/bahia-blanca" }]} />
     </>

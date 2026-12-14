@@ -1,7 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight } from "@/content/iconos";
 import { VERSION_ACTUAL } from "@/content/versiones";
+import { BotonPrueba } from "./BotonPrueba";
 import { PantallaBuscador, PantallaEscaner, PantallaOrden, PantallaPorPagar, PantallaRecomendacion, PantallaVariantes } from "./mockups/Pantallitas";
 
 /* Cuatro palabras por tarjeta: la pantallita hace el trabajo. Lo demás se cuenta en la demo. */
@@ -36,10 +35,7 @@ export function LoNuevo() {
         </ul>
 
         <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center" data-reveal>
-          <Link href="/?demo=1#probar" className="btn btn-pink">
-            Quiero verlo funcionando
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </Link>
+          <BotonPrueba />
           <p className="text-[0.86rem] text-white/60">Ilustraciones con datos de ejemplo.</p>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LOGIN_URL } from "@/content/site";
+import { BotonPrueba } from "./BotonPrueba";
 import { CabeceraFlotante } from "./CabeceraFlotante";
 import { MenuMovil } from "./MenuMovil";
 import { ContenidoMenuMovil, NavEnlaces } from "./NavEnlaces";
@@ -18,9 +19,7 @@ export function Header() {
         <a href={LOGIN_URL} data-track="clic_iniciar_sesion" className="btn btn-line btn-sm">
           Iniciar sesión
         </a>
-        <Link href="/?demo=1#probar" className="btn btn-pink btn-sm hidden md:inline-flex">
-          Solicitar demo
-        </Link>
+        <BotonPrueba clase="btn btn-pink btn-sm hidden md:inline-flex" corto flecha={false} />
         <MenuMovil>
           <ContenidoMenuMovil />
         </MenuMovil>

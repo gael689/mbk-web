@@ -4,6 +4,7 @@ import { ArrowRight, BarChart3, Lightbulb } from "@/content/iconos";
 import { BELEN_PHOTO } from "@/content/site";
 import { TONO } from "@/content/modulos";
 import { AcompanamientoInfo } from "./AcompanamientoInfo";
+import { BotonPrueba } from "./BotonPrueba";
 import { EncabezadoSeccion, OrbIcono } from "./Piezas";
 
 /* Cómo se ofrece MBK en la home, para entenderse de un vistazo y con poco texto: el Sistema MBK es
@@ -61,10 +62,7 @@ export function Escalera() {
             <h3 className="mt-5 text-[1.6rem] font-extrabold leading-tight tracking-tight">Solo el sistema</h3>
             <p className="mt-1 text-[1.1rem] font-semibold">Lo usás vos, a tu ritmo.</p>
             <p className="mb-auto mt-3 text-muted">Con tutoriales en video, desde el celular o la computadora.</p>
-            <Link href="/?demo=1#probar" className="btn btn-ink mt-6 self-center">
-              Solicitar demo
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
+            <BotonPrueba clase="btn btn-pink mt-6 self-center" />
           </div>
 
           <div
