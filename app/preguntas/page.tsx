@@ -27,7 +27,7 @@ export default function Preguntas() {
       />
       <Faq />
       <Actualizado fecha={ULTIMA_MODIFICACION.preguntas} />
-      <CtaCierre titulo="¿Te quedó alguna duda?" texto="Escribinos y te respondemos. O dejá tus datos y te contactamos." />
+      <CtaCierre titulo="¿Te quedó alguna duda?" texto="Escribinos por WhatsApp y te respondemos. O probalo 14 días gratis, sin tarjeta." />
       <JsonLdFaq />
       <JsonLdMigas nombre="Preguntas frecuentes" ruta="/preguntas" />
     </>

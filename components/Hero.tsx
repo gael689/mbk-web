@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { SIGNUP_URL, TRIAL_DAYS } from "@/content/site";
-import { ArrowRight } from "@/content/iconos";
+import { BotonPrueba } from "./BotonPrueba";
 import { Manchas } from "./Decoracion";
 import { EscenaSistema } from "./EscenaSistema";
 import { MODULOS_HERO } from "@/content/modulos";
@@ -26,10 +25,7 @@ export function Hero() {
             lugar, desde el celular. Lo creó Belén Klundt, economista de Bahía Blanca.
           </p>
           <div className="rise order-3 mt-6 flex flex-col gap-3 sm:flex-row lg:mt-8" style={{ ["--d" as string]: "0.3s" }}>
-            <a href={SIGNUP_URL} className="btn btn-pink" data-track="clic_prueba_gratis">
-              Probá gratis {TRIAL_DAYS} días
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </a>
+            <BotonPrueba />
             <Link href="/?demo=1#probar" className="btn btn-line">
               Solicitar demo
             </Link>

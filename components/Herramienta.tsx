@@ -1,9 +1,8 @@
-import Link from "next/link";
-import { ArrowRight } from "@/content/iconos";
+import { BotonPrueba } from "./BotonPrueba";
 import type { Herramienta } from "@/content/herramientas";
 import { Calculadora } from "./Calculadora";
 
-/* Una herramienta completa: la calculadora, la cuenta en una línea y el cierre que lleva a la demo.
+/* Una herramienta completa: la calculadora, la cuenta en una línea y el cierre que lleva a la prueba gratis.
  * La usan el índice (/herramientas, las tres juntas) y la página propia de cada una. */
 export function TarjetaHerramienta({ h }: { h: Herramienta }) {
   return (
@@ -17,10 +16,7 @@ export function TarjetaHerramienta({ h }: { h: Herramienta }) {
       </div>
       <div className="flex flex-col gap-4 border-t border-line bg-cream p-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
         <p className="max-w-xl text-[1.05rem] font-bold leading-snug">{h.cierre}</p>
-        <Link href="/?demo=1#probar" className="btn btn-pink shrink-0 whitespace-nowrap">
-          Solicitar demo
-          <ArrowRight className="h-5 w-5" aria-hidden="true" />
-        </Link>
+        <BotonPrueba clase="btn btn-pink shrink-0 whitespace-nowrap" />
       </div>
     </div>
   );

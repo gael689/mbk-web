@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { ArrowRight, Check } from "@/content/iconos";
+import { BotonPrueba } from "./BotonPrueba";
 
 /* Botón "¿En qué consiste?" de la tarjeta Sistema + Belén: abre una ventana corta con lo que incluye
  * el acompañamiento. Solo se afirma lo que ya dice la web (panel de asesora, entender los números,
@@ -19,7 +20,7 @@ export function AcompanamientoInfo() {
 
   return (
     <>
-      <button type="button" onClick={() => dialogo.current?.showModal()} className="btn btn-pink mt-6 self-center">
+      <button type="button" onClick={() => dialogo.current?.showModal()} className="btn btn-line mt-6 self-center">
         ¿En qué consiste?
         <ArrowRight className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -55,9 +56,14 @@ export function AcompanamientoInfo() {
               </li>
             ))}
           </ul>
-          <Link href="/?acomp=1&demo=1#probar" onClick={() => dialogo.current?.close()} className="btn btn-pink mt-7 w-full justify-center">
-            Solicitar demo con acompañamiento
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          <BotonPrueba clase="btn btn-pink mt-7 w-full justify-center" />
+          <Link
+            href="/?acomp=1&demo=1#probar"
+            data-acomp="1"
+            onClick={() => dialogo.current?.close()}
+            className="mt-4 block text-center font-bold underline underline-offset-2"
+          >
+            O pedí una demo con acompañamiento
           </Link>
         </div>
       </dialog>

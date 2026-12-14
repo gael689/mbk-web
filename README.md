@@ -1,7 +1,7 @@
 # mbk-web — la web pública de MBK (www.mbk.com.ar)
 
 Next.js 16 (App Router) + TypeScript + Tailwind 4. **Vende el Sistema MBK** (consultoría y planillas en chico), pensada para el celular. El plan aprobado está en
-`system-mbk/planes/plan-web-mbk.md`. **Sin precios en ninguna parte.**
+`system-mbk/planes/plan-web-mbk.md`. **Un solo precio publicado** (14/12/2026, pedido de Gael): el plan Sistema "desde $26.000 por mes", en `/planes` y en la pregunta "¿Cuánto sale?" (`content/planes.ts`, `content/faq.ts`). Ningún otro precio.
 
 > Estado: terminada, **sin desplegar**. Remoto: `gael689/mbk-web` (privado). Falta el dominio (`mbk.com.ar` sin registrar) y el mail del formulario: ver `planes/publicacion.md`.
 
@@ -15,9 +15,9 @@ La **v1 (landing larga, una sola página)** está **archivada**: rama `archivo/v
 
 - **Home (`/`)**: hero con CTA → "Lo que te pasa hoy y lo que cambia" (6 tarjetas problema → lo que ganás, cada una lleva a `/sistema#...`) → "Empezá por donde estés" (tres puertas: Planillas, Sistema, Consultoría) → Belén en resumen → CTA final con formulario.
 - **`/sistema`**: los 7 bloques problema → solución → ganancia con mockups, para quién es, dos formas de usarlo, tutoriales, cómo empezar, Instagram.
-- **`/herramientas`** (21/11/2026): seis calculadoras gratis (precio de venta, punto de equilibrio, cuánto te queda, costo de un producto, valor de la hora, margen y markup), juntas en el índice y cada una con su URL (`/herramientas/<slug>`). Cada una cierra con lo que hace el sistema y "Solicitar demo". Lo que la persona escribe no sale del navegador.
+- **`/herramientas`** (21/11/2026): seis calculadoras gratis (precio de venta, punto de equilibrio, cuánto te queda, costo de un producto, valor de la hora, margen y markup), juntas en el índice y cada una con su URL (`/herramientas/<slug>`). Cada una cierra con lo que hace el sistema y "Probá gratis 14 días". Lo que la persona escribe no sale del navegador.
 - **`/consultoria`**: Belén (experiencia, misión, valores) y los 8 servicios. **`/planillas`**: las 6 planillas. **`/preguntas`**: FAQ completo (y su JSON-LD FAQPage).
-- **Un solo CTA principal** ("Solicitar demo", que lleva a `/?demo=1#probar` y deja elegida la opción "Quiero ver una demo del sistema") repetido en cada página y siempre llevando al formulario de la home (`/#probar`); "Sistema + acompañamiento" lo abre con `/?acomp=1#probar`. El formulario tiene lo esencial a la vista (nombre, negocio, WhatsApp, qué querés resolver) y el mail y el acompañamiento en un bloque opcional.
+- **Un solo CTA principal** (14/12/2026, pedido de Gael): "Probá gratis 14 días" (`components/BotonPrueba.tsx`, va a `SIGNUP_URL`) en cabecera, menú, home, `/sistema`, `/planes`, herramientas y cierres de página. La demo ("O pedí una demo", `/?demo=1#probar`, deja elegida la opción "Quiero ver una demo del sistema") y WhatsApp quedan como segunda opción, en enlace o botón de borde; "Sistema + acompañamiento" la abre con `/?acomp=1&demo=1#probar`. Consultoría y planillas mantienen su propia acción. El formulario tiene lo esencial a la vista (nombre, negocio, WhatsApp, qué querés resolver) y el mail y el acompañamiento en un bloque opcional.
 - **Color y efectos**: los cuatro colores del logo (azul, naranja, verde, rosa) se reparten por bloque; el violeta queda solo para "Costos y gastos" (el color fijo de Belén). Efectos solo CSS y suaves: manchas de color, las cuatro barras del logo que crecen una vez, ondas entre secciones, tarjetas que se elevan al pasar el mouse. Se ven siempre, también con "reducir movimiento" (decisión de Gael, 05/11/2026).
 
 ## Cómo correrlo

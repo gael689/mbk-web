@@ -67,7 +67,7 @@ export default function Herramientas() {
       ))}
 
       <Actualizado fecha={ULTIMA_MODIFICACION.herramientas} />
-      <CtaCierre titulo="¿Y si la cuenta se hiciera sola?" texto="Te mostramos el Sistema MBK funcionando con un ejemplo de tu rubro. Sin compromiso." />
+      <CtaCierre titulo="¿Y si la cuenta se hiciera sola?" texto="Probá el Sistema MBK 14 días gratis, sin tarjeta." />
       <JsonLdListaHerramientas />
       <JsonLdMigasN migas={[{ nombre: "Herramientas", ruta: "/herramientas" }]} />
     </>

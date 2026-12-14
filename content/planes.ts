@@ -1,17 +1,24 @@
-/* Planes de MBK (web), SIN precios: Gael pidió el 07/12/2026 la página de planes pero sin precio.
- * Los números propuestos están en ../mbk/estrategia-precios-dic-2026.md y no se publican hasta que Gael y
- * Belén los confirmen. Solo se afirma lo que el sistema ya hace y lo que la web ya dice del acompañamiento
- * (sin frecuencias ni reuniones, sin descuentos, sin usuarios de empleado). La prueba gratis de 14 días existe
- * desde la v1.16 del sistema (mbksistema.com.ar/registro). */
+/* Planes de MBK (web). Precio visible desde el 14/12/2026, pedido de Gael: el plan Sistema arranca
+ * "desde $26.000 por mes" (`PRECIO_DESDE`). El acompañamiento no muestra número: se arma según el negocio.
+ * Solo se afirma lo que el sistema ya hace y lo que la web ya dice del acompañamiento (sin frecuencias ni
+ * reuniones, sin descuentos, sin usuarios de empleado). La prueba gratis de 14 días existe desde la v1.16
+ * del sistema (mbksistema.com.ar/registro) y es el botón principal de toda la web. */
 import { SIGNUP_URL, TRIAL_DAYS } from "./site";
+
+/** Precio de entrada del plan Sistema, tal como se muestra. */
+export const PRECIO_DESDE = "$26.000";
 
 export type Plan = {
   id: string;
   nombre: string;
   frase: string;
+  /** Línea de precio de la tarjeta: el número grande y lo que va al lado. */
+  precio: { valor: string; detalle: string };
   incluye: string[];
   destacado?: string;
   cta: { texto: string; href: string };
+  /** Segunda opción, como enlace (no compite con el botón). */
+  secundario?: { texto: string; href: string };
 };
 
 export const PLANES: Plan[] = [
@@ -19,6 +26,7 @@ export const PLANES: Plan[] = [
     id: "sistema",
     nombre: "Sistema",
     frase: "Todo el sistema, para vos.",
+    precio: { valor: `Desde ${PRECIO_DESDE}`, detalle: "por mes" },
     incluye: [
       "Ventas, cobros y cuenta corriente",
       "Costos, gastos y resultado del mes",
@@ -34,6 +42,7 @@ export const PLANES: Plan[] = [
     id: "acompanamiento",
     nombre: "Sistema + acompañamiento",
     frase: "Belén y su equipo, a tu lado.",
+    precio: { valor: "A medida", detalle: "según tu negocio" },
     incluye: [
       "Todo lo del plan Sistema",
       "Nuestro equipo ve tu negocio desde el panel de asesoría",
@@ -41,22 +50,23 @@ export const PLANES: Plan[] = [
       "La forma se arma con vos, según tu negocio",
     ],
     destacado: "Recomendado",
-    cta: { texto: "Solicitar demo con acompañamiento", href: "/?acomp=1&demo=1#probar" },
+    cta: { texto: `Probá gratis ${TRIAL_DAYS} días`, href: SIGNUP_URL },
+    secundario: { texto: "O pedí una demo con acompañamiento", href: "/?acomp=1&demo=1#probar" },
   },
 ];
 
-/** Cómo se llega al precio, en vez del precio. */
+/** Cómo empezar. */
 export const COMO_EMPEZAR: string[] = [
   `Lo probás ${TRIAL_DAYS} días gratis, sin tarjeta: creás tu cuenta y te guiamos paso a paso.`,
   "O pedís una demo y te mostramos el sistema con tu rubro.",
-  "Te armamos una propuesta según tu negocio y cómo lo quieras usar.",
+  `Solo el sistema, desde ${PRECIO_DESDE} por mes. Con acompañamiento, el precio se arma según tu negocio.`,
   "Lo usás desde el celular o la computadora, sin instalar nada.",
 ];
 
 export const PREGUNTAS_PLANES: { q: string; a: string }[] = [
   {
     q: "¿Cuánto sale?",
-    a: "Depende de cómo lo uses: solo el sistema o con el acompañamiento de nuestro equipo. Escribinos por WhatsApp o pedí una demo y te armamos una propuesta según tu negocio.",
+    a: `Solo el sistema, desde ${PRECIO_DESDE} por mes. Con el acompañamiento de nuestro equipo, el precio se arma según tu negocio: escribinos por WhatsApp o pedí una demo. Antes de pagar, lo probás ${TRIAL_DAYS} días gratis, sin tarjeta.`,
   },
   {
     q: "¿Lo puedo probar antes?",
