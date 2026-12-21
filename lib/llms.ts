@@ -29,6 +29,7 @@ const ENLACES = `## Enlaces
 - Inicio: ${SITE_URL}/
 - El Sistema MBK (qué resuelve y cómo): ${SITE_URL}/sistema
 - Planes (sin precios publicados: se arma una propuesta por negocio): ${SITE_URL}/planes
+- Alianza para contadores y administradores: ${SITE_URL}/profesionales
 - Consultoría y Belén Klundt: ${SITE_URL}/consultoria
 - Planillas: ${SITE_URL}/planillas
 - Preguntas frecuentes: ${SITE_URL}/preguntas

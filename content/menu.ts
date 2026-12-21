@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Calculator, CalendarDays, CircleHelp, ClipboardList, FileSpreadsheet, GraduationCap, HandCoins, Heart, Landmark, MapPin, Package, Play, Rocket, ScanLine, Shirt, Store, Tag, Users, Wallet, type LucideIcon } from "./iconos";
+import { BarChart3, BookOpen, Briefcase, Calculator, CalendarDays, CircleHelp, ClipboardList, FileSpreadsheet, GraduationCap, HandCoins, Heart, Landmark, MapPin, Package, Play, Rocket, ScanLine, Shirt, Store, Tag, Users, Wallet, type LucideIcon } from "./iconos";
 import type { Tono } from "./modulos";
 import { RUBROS } from "./rubros";
 import { YOUTUBE_URL, tiendaHref } from "./site";
@@ -53,10 +53,11 @@ export const MENU: GrupoMenu[] = [
   {
     id: "servicios",
     etiqueta: "Servicios",
-    rutas: ["/consultoria", "/planillas", "/bahia-blanca"],
+    rutas: ["/consultoria", "/planillas", "/bahia-blanca", "/profesionales"],
     items: [
       { href: "/consultoria", t: "Consultoría económica", Icon: GraduationCap, tono: "green" },
       { href: "/?acomp=1#probar", t: "Sistema + acompañamiento", Icon: HandCoins, tono: "pink" },
+      { href: "/profesionales", t: "Contadores y administradores", Icon: Briefcase, tono: "pink" },
       { href: "/planillas", t: "Planillas de Excel", Icon: FileSpreadsheet, tono: "orange" },
       { href: tiendaHref(), t: "Tienda de planillas", Icon: Store, tono: "blue", externo: true, track: "clic_tienda" },
       { href: "/bahia-blanca", t: "MBK en Bahía Blanca", Icon: MapPin, tono: "violet" },

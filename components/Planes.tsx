@@ -54,6 +54,10 @@ export function TarjetasPlanes() {
             ))}
           </ul>
         </div>
+        <p className="mt-6 text-center">
+          ¿Sos contador o administrador?{" "}
+          <Link href="/profesionales" className="font-bold text-blue-strong hover:underline">Mirá la alianza para profesionales</Link>
+        </p>
       </div>
     </section>
   );

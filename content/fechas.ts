@@ -8,6 +8,7 @@ export const ULTIMA_MODIFICACION = {
   home: WEB_V1_10,
   sistema: WEB_V1_10,
   planes: "2026-12-07",
+  profesionales: "2026-12-21",
   consultoria: "2026-10-06",
   planillas: "2026-10-06",
   preguntas: WEB_V1_10,

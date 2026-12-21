@@ -7,6 +7,7 @@ export {
   Bell,
   ChartColumn as BarChart3,
   BookOpen,
+  Briefcase,
   Calculator,
   CalendarDays,
   Check,

@@ -62,6 +62,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/profesionales" className={enlace}>
+                  Para profesionales
+                </Link>
+              </li>
+              <li>
                 <Link href="/planillas" className={enlace}>
                   Planillas de Excel
                 </Link>
