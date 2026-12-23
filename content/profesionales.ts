@@ -1,10 +1,10 @@
 /* Alianza con contadores y administradores (/profesionales). Sin precios ni comisiones: lo económico se
- * conversa por fuera (Gael, 21/12/2026). El acceso profesional todavía NO existe en el sistema: mientras
- * ACCESO_LISTO sea false, la página lo dice. Pasarlo a true recién cuando la versión 1.21 esté en línea. */
+ * conversa por fuera (Gael, 21/12/2026). El acceso profesional está en línea desde la 1.21 (21/12/2026).
+ * Publicar esta página después de probarlo con una cuenta real. No promete facturar por el cliente (1.22). */
 import { BarChart3, Briefcase, Store, type LucideIcon } from "./iconos";
 import type { Tono } from "./modulos";
 
-export const ACCESO_LISTO = false;
+export const ACCESO_LISTO = true;
 
 export const WHATSAPP_PROFESIONALES = "Hola, soy profesional y quiero saber más de la alianza con MBK";
 
