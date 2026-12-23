@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "@/content/iconos";
 import { TONO, type Tono } from "@/content/modulos";
-import { whatsappUrl } from "@/content/site";
+import { SIGNUP_URL, TRIAL_DAYS, whatsappUrl } from "@/content/site";
 import { BarrasLogo, Manchas } from "./Decoracion";
 import { IconWhatsApp } from "./Marcas";
 
@@ -53,17 +53,20 @@ export function SubHero({
   );
 }
 
-/* Cierre de cada página interna: una sola acción principal, más WhatsApp. */
+/* Cierre de cada página interna: la prueba gratis como acción principal, más la demo (o el enlace que
+ * pida la página) y WhatsApp. En las de consultoría la prueba no va: `conPrueba={false}`. */
 export function CtaCierre({
   titulo = "¿Querés ver el sistema funcionando?",
   texto = "Dejanos tus datos y te escribimos por WhatsApp. Sin compromiso.",
   ctaTexto = "Solicitar demo",
   ctaHref = "/?demo=1#probar",
+  conPrueba = true,
 }: {
   titulo?: string;
   texto?: string;
   ctaTexto?: string;
   ctaHref?: string;
+  conPrueba?: boolean;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-blue-strong py-14 text-white md:py-20" aria-label="Llamado a la acción">
@@ -73,10 +76,16 @@ export function CtaCierre({
           <p className="h3">{titulo}</p>
           <p className="mt-3 text-[1.15rem] text-white/90">{texto}</p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href={ctaHref} className="btn whitespace-nowrap bg-white text-ink hover:bg-pink-soft">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap md:justify-end">
+          {conPrueba ? (
+            <a href={SIGNUP_URL} className="btn whitespace-nowrap bg-white text-ink hover:bg-pink-soft">
+              Probá gratis {TRIAL_DAYS} días
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </a>
+          ) : null}
+          <Link href={ctaHref} className={`btn whitespace-nowrap ${conPrueba ? "border-white/70 text-white hover:bg-white hover:text-ink" : "bg-white text-ink hover:bg-pink-soft"}`}>
             {ctaTexto}
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            {conPrueba ? null : <ArrowRight className="h-5 w-5" aria-hidden="true" />}
           </Link>
           <a href={whatsappUrl()} data-track="clic_whatsapp" target="_blank" rel="noopener noreferrer" className="btn border-white/70 text-white hover:bg-white hover:text-ink">
             <IconWhatsApp className="h-5 w-5" />

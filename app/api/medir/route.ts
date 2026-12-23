@@ -23,7 +23,7 @@ export const dynamic = "force-dynamic";
  *  POST   → registra un evento (visita o clic). Responde 204 siempre: medir nunca rompe la web.
  *  DELETE → borra el identificador anónimo (al retirar el permiso de medición). */
 
-const EVENTOS = ["page_view", "clic_whatsapp", "clic_demo", "clic_iniciar_sesion", "clic_tienda", "reproduce_video", "envio_formulario"] as const;
+const EVENTOS = ["page_view", "clic_whatsapp", "clic_prueba_gratis", "clic_demo", "clic_iniciar_sesion", "clic_tienda", "reproduce_video", "envio_formulario"] as const;
 
 const esquema = z.object({
   evento: z.enum(EVENTOS),

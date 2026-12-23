@@ -47,13 +47,13 @@ export function Cookies() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="t-cookies"
-      className="fixed bottom-24 left-4 right-4 z-[60] rounded-3xl border border-line bg-white p-5 text-ink shadow-[var(--shadow-lift)] outline-none sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md"
+      className="fixed bottom-3 left-3 right-3 z-[60] rounded-3xl border border-line bg-white p-4 sm:p-5 text-ink shadow-[var(--shadow-lift)] outline-none sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md"
     >
-      <h2 id="t-cookies" className="text-[1.1rem] font-extrabold">
+      <h2 id="t-cookies" className="sr-only text-[1.1rem] font-extrabold sm:not-sr-only">
         Cookies
       </h2>
-      <p className="mt-2 text-[0.98rem] leading-snug text-muted">
-        Para contar las visitas de forma anónima y mostrar videos de YouTube e Instagram necesitamos tu permiso. No cargamos nada de eso sin él.{" "}
+      <p className="text-[0.9rem] leading-snug text-muted sm:mt-2 sm:text-[0.98rem]">
+        ¿Nos dejás contar tu visita (anónima) y mostrar videos de YouTube e Instagram? Sin tu permiso no cargamos nada de eso.{" "}
         <Link href="/cookies" className="font-semibold text-ink underline underline-offset-2">
           Más información
         </Link>
@@ -86,7 +86,7 @@ export function Cookies() {
           </button>
         </fieldset>
       ) : (
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 sm:mt-4">
           <button type="button" onClick={() => cerrar({ medicion: false, terceros: false })} className="btn btn-line btn-sm">
             Rechazar
           </button>

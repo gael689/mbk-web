@@ -5,7 +5,7 @@
 const WEB_V1_10 = "2026-11-05";
 
 export const ULTIMA_MODIFICACION = {
-  home: WEB_V1_10,
+  home: "2026-12-23",
   sistema: WEB_V1_10,
   planes: "2026-12-07",
   consultoria: "2026-10-06",
@@ -16,6 +16,6 @@ export const ULTIMA_MODIFICACION = {
   rubros: WEB_V1_10,
   guias: "2026-10-14",
   bahiaBlanca: "2026-10-14",
-  versiones: "2026-12-06",
+  versiones: "2026-12-23",
   herramientas: "2026-11-21",
 } as const;

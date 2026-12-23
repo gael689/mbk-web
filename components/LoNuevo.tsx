@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "@/content/iconos";
+import { SIGNUP_URL } from "@/content/site";
 import { VERSION_ACTUAL } from "@/content/versiones";
 import { PantallaBuscador, PantallaEscaner, PantallaOrden, PantallaPorPagar, PantallaRecomendacion, PantallaVariantes } from "./mockups/Pantallitas";
 
@@ -36,9 +37,12 @@ export function LoNuevo() {
         </ul>
 
         <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center" data-reveal>
-          <Link href="/?demo=1#probar" className="btn btn-pink">
-            Quiero verlo funcionando
+          <a href={SIGNUP_URL} className="btn btn-pink">
+            Probalo gratis con tu negocio
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </a>
+          <Link href="/?demo=1#probar" className="btn btn-line">
+            Solicitar demo
           </Link>
           <p className="text-[0.86rem] text-white/60">Ilustraciones con datos de ejemplo.</p>
         </div>

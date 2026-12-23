@@ -25,8 +25,8 @@ export function Hero() {
             El Sistema MBK es un sistema de gestión online para emprendedores y pymes: ventas, cobros, costos, stock, caja, clientes y turnos en un solo
             lugar, desde el celular. Lo creó Belén Klundt, economista de Bahía Blanca.
           </p>
-          <div className="rise order-3 mt-6 flex flex-col gap-3 sm:flex-row lg:mt-8" style={{ ["--d" as string]: "0.3s" }}>
-            <a href={SIGNUP_URL} className="btn btn-pink" data-track="clic_prueba_gratis">
+          <div className="rise order-2 mt-5 flex flex-col gap-2.5 sm:flex-row sm:gap-3 lg:mt-8" style={{ ["--d" as string]: "0.3s" }}>
+            <a href={SIGNUP_URL} className="btn btn-pink">
               Probá gratis {TRIAL_DAYS} días
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </a>
@@ -34,12 +34,12 @@ export function Hero() {
               Solicitar demo
             </Link>
           </div>
-          <p className="rise order-4 mt-4 font-semibold text-ink/80" style={{ ["--d" as string]: "0.38s" }}>
-            Creás tu cuenta en un minuto, sin tarjeta, y te guiamos paso a paso.
+          <p className="rise order-3 mt-3 font-semibold lg:mt-4 text-ink/80" style={{ ["--d" as string]: "0.38s" }}>
+            Sin tarjeta. Creás tu cuenta y te guiamos paso a paso.
           </p>
         </div>
 
-        <div className="rise order-2 mt-6 lg:mt-0" style={{ ["--d" as string]: "0.2s" }}>
+        <div className="rise order-4 mt-6 lg:mt-0" style={{ ["--d" as string]: "0.2s" }}>
           <div className="lg:w-[120%]">
             <EscenaSistema />
           </div>

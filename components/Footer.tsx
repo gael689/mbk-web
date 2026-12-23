@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer className="on-dark bg-ink pb-24 pt-14 text-white md:pb-10">
       <div className="wrap">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
           <div>
             <span className="inline-block rounded-2xl bg-white p-3">
               <Image src="/logo.png" alt="MBK Consultoría" width={395} height={314} className="h-auto w-28" />
