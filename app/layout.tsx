@@ -63,7 +63,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="contenido">{children}</main>
         <Footer />
         <WhatsAppFlotante />
-        {process.env.NEXT_PUBLIC_ASISTENTE === "on" && <Asistente />}
+        {/* Apagado en producción; en las vistas previas de Vercel se ve solo. */}
+        {(process.env.NEXT_PUBLIC_ASISTENTE === "on" || process.env.VERCEL_ENV === "preview") && <Asistente />}
         <Interacciones />
         <IrAlAncla />
         <Cookies />
