@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
+import { Asistente } from "@/components/Asistente";
 import { AvisoVersion } from "@/components/AvisoVersion";
 import { MedicionPaginas } from "@/components/MedicionPaginas";
 import { Cookies } from "@/components/Cookies";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="contenido">{children}</main>
         <Footer />
         <WhatsAppFlotante />
+        {process.env.NEXT_PUBLIC_ASISTENTE === "on" && <Asistente />}
         <Interacciones />
         <IrAlAncla />
         <Cookies />
