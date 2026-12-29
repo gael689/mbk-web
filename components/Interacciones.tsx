@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
+import { SIGNUP_URL } from "@/content/site";
 import { registrar, type EventoWeb } from "@/lib/analytics";
+
+/* Los botones de prueba y de demo están en muchas páginas: se reconocen por su destino, así uno
+ * nuevo se mide solo, sin acordarse de ponerle data-track. */
+function eventoDelEnlace(href: string): EventoWeb | null {
+  if (href.startsWith(SIGNUP_URL)) return "clic_prueba_gratis";
+  if (href.includes("demo=1") && href.endsWith("#probar")) return "clic_demo";
+  return null;
+}
 
 /* Dos comportamientos globales, sin estado y sin render:
  *  1. Eventos de analítica por delegación: cualquier elemento con data-track="..."
@@ -11,8 +20,10 @@ import { registrar, type EventoWeb } from "@/lib/analytics";
 export function Interacciones() {
   useEffect(() => {
     const alClic = (e: MouseEvent) => {
-      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-track]");
-      if (el?.dataset.track) registrar(el.dataset.track as EventoWeb);
+      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-track], a[href]");
+      if (!el) return;
+      const evento = (el.dataset.track as EventoWeb | undefined) ?? eventoDelEnlace(el.getAttribute("href") ?? "");
+      if (evento) registrar(evento);
     };
     document.addEventListener("click", alClic);
 

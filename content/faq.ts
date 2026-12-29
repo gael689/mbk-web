@@ -1,6 +1,7 @@
 /* Respuestas completas y citables: se muestran en la página y alimentan el
  * JSON-LD FAQPage. Cada una se entiende sola, sin el resto de la web.
- * Reglas: sin precios, sin números ni casos inventados, y lo que todavía no
+ * Reglas: el único precio es el del plan Sistema ("desde $26.000 por mes", pedido de Gael
+ * el 14/12/2026), sin números ni casos inventados, y lo que todavía no
  * salió no se promete. Factura electrónica todavía no está disponible. */
 export const FAQ = [
   {
@@ -45,7 +46,7 @@ export const FAQ = [
   },
   {
     q: "¿Cuánto sale?",
-    a: "El precio depende de cómo lo uses: solo el sistema, o el sistema con el acompañamiento de nuestro equipo. Escribinos por WhatsApp o dejá tus datos en el formulario y te armamos una propuesta según tu negocio. Si querés verlo antes de decidir, podés probarlo 14 días gratis, sin tarjeta, o pedir una demo.",
+    a: "Solo el sistema, desde $26.000 por mes. Con el acompañamiento de nuestro equipo, el precio se arma según tu negocio: escribinos por WhatsApp o dejá tus datos en el formulario. Antes de pagar, podés probarlo 14 días gratis, sin tarjeta, o pedir una demo.",
   },
   {
     q: "¿Tengo que contratar la consultoría?",

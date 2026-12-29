@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "@/content/iconos";
+import { Check } from "@/content/iconos";
+import { BotonPrueba } from "./BotonPrueba";
 import { EncabezadoSeccion } from "./Piezas";
 
 const FORMAS = [
@@ -62,10 +63,14 @@ export function Formas() {
                   </li>
                 ))}
               </ul>
-              <Link href={f.acomp ? "/?acomp=1&demo=1#probar" : "/?demo=1#probar"} className="btn btn-pink mt-8 self-start">
-                Solicitar demo
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </Link>
+              <div className="mt-8 flex flex-col items-start gap-3">
+                <BotonPrueba />
+                {f.acomp ? (
+                  <Link href="/?acomp=1&demo=1#probar" data-acomp="1" className="font-bold underline underline-offset-2">
+                    O pedí una demo con acompañamiento
+                  </Link>
+                ) : null}
+              </div>
             </article>
           ))}
         </div>

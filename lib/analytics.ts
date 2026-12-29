@@ -8,6 +8,8 @@ import { leerConsentimiento } from "./consentimiento";
 export type EventoWeb =
   | "page_view"
   | "clic_whatsapp"
+  | "clic_prueba_gratis"
+  | "clic_demo"
   | "envio_formulario"
   | "clic_iniciar_sesion"
   | "clic_tienda"

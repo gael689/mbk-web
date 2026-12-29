@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "@/content/iconos";
+import { LOGIN_URL } from "@/content/site";
+import { BotonPrueba } from "./BotonPrueba";
 
 /* Menú del celular. El contenido llega armado desde el servidor (ContenidoMenuMovil). Se cierra al
  * elegir un enlace o con Escape, y no pasa de la altura de la pantalla: con todo abierto, se desplaza. */
@@ -40,9 +42,13 @@ export function MenuMovil({ children }: { children: ReactNode }) {
         <div className="mx-auto sm:max-w-none">
           {children}
           <div className="pt-3">
-            <Link href="/?demo=1#probar" className="btn btn-pink w-full">
-              Solicitar demo
+            <BotonPrueba clase="btn btn-pink w-full" flecha={false} />
+            <Link href="/?demo=1#probar" className="mt-3 block text-center font-bold underline underline-offset-2">
+              O pedí una demo
             </Link>
+            <a href={LOGIN_URL} data-track="clic_iniciar_sesion" className="mt-2 flex min-h-11 items-center justify-center font-semibold underline underline-offset-2">
+              Ya tengo cuenta: iniciar sesión
+            </a>
           </div>
         </div>
       </nav>

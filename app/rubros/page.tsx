@@ -66,7 +66,7 @@ export default function Rubros() {
         </div>
       </section>
       <Actualizado fecha={ULTIMA_MODIFICACION.rubros} />
-      <CtaCierre titulo="¿No sabés por dónde empezar?" texto="Contanos qué vendés y te mostramos el sistema con un ejemplo de tu rubro." />
+      <CtaCierre titulo="¿No sabés por dónde empezar?" texto="Probalo 14 días gratis, sin tarjeta, o escribinos y te lo mostramos con un ejemplo de tu rubro." />
       <JsonLdMigasN migas={[{ nombre: "Rubros", ruta: "/rubros" }]} />
     </>
   );

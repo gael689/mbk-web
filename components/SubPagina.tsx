@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowRight } from "@/content/iconos";
 import { TONO, type Tono } from "@/content/modulos";
 import { whatsappUrl } from "@/content/site";
+import { BotonPrueba } from "./BotonPrueba";
 import { BarrasLogo, Manchas } from "./Decoracion";
 import { IconWhatsApp } from "./Marcas";
 
@@ -53,17 +54,19 @@ export function SubHero({
   );
 }
 
-/* Cierre de cada página interna: una sola acción principal, más WhatsApp. */
+/* Cierre de cada página interna: una sola acción principal (la prueba gratis, salvo que la página
+ * pase otra, como planillas o consultoría), más WhatsApp. */
 export function CtaCierre({
-  titulo = "¿Querés ver el sistema funcionando?",
-  texto = "Dejanos tus datos y te escribimos por WhatsApp. Sin compromiso.",
-  ctaTexto = "Solicitar demo",
-  ctaHref = "/?demo=1#probar",
+  titulo = "¿Querés probar el sistema?",
+  texto = "Probalo 14 días gratis, sin tarjeta. Si preferís, escribinos por WhatsApp.",
+  ctaTexto,
+  ctaHref,
 }: {
   titulo?: string;
   texto?: string;
   ctaTexto?: string;
   ctaHref?: string;
+  conPrueba?: boolean;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-blue-strong py-14 text-white md:py-20" aria-label="Llamado a la acción">
@@ -74,10 +77,14 @@ export function CtaCierre({
           <p className="mt-3 text-[1.15rem] text-white/90">{texto}</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href={ctaHref} className="btn whitespace-nowrap bg-white text-ink hover:bg-pink-soft">
-            {ctaTexto}
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </Link>
+          {ctaTexto && ctaHref ? (
+            <Link href={ctaHref} className="btn whitespace-nowrap bg-white text-ink hover:bg-pink-soft">
+              {ctaTexto}
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
+          ) : (
+            <BotonPrueba clase="btn whitespace-nowrap bg-white text-ink hover:bg-pink-soft" />
+          )}
           <a href={whatsappUrl()} data-track="clic_whatsapp" target="_blank" rel="noopener noreferrer" className="btn border-white/70 text-white hover:bg-white hover:text-ink">
             <IconWhatsApp className="h-5 w-5" />
             WhatsApp

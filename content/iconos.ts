@@ -45,6 +45,7 @@ export {
   Tag,
   Target,
   TrendingUp,
+  User,
   Users,
   Wallet,
   X,

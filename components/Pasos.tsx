@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowRight } from "@/content/iconos";
+import { BotonPrueba } from "./BotonPrueba";
 import { EncabezadoSeccion } from "./Piezas";
 
 const PASOS = [
-  { n: "1", t: "Pedís tu acceso", d: "Completás el formulario corto. Son dos minutos.", c: "bg-pink" },
-  { n: "2", t: "Te llamamos", d: "Te escuchamos y te ayudamos a configurar tu negocio.", c: "bg-blue" },
+  { n: "1", t: "Creás tu cuenta", d: "En un minuto, sin tarjeta.", c: "bg-pink" },
+  { n: "2", t: "Te guiamos", d: "Paso a paso, para configurar tu negocio.", c: "bg-blue" },
   { n: "3", t: "Empezás a cargar", d: "Cargás tus ventas y ya ves cómo va tu negocio.", c: "bg-green" },
 ];
 
@@ -33,10 +33,12 @@ export function Pasos() {
           ))}
         </ol>
         <div className="mt-10 text-center">
-          <Link href="/?demo=1#probar" className="btn btn-pink">
-            Solicitar demo
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </Link>
+          <BotonPrueba />
+          <p className="mt-4">
+            <Link href="/?demo=1#probar" className="font-bold underline underline-offset-2">
+              O pedí una demo
+            </Link>
+          </p>
         </div>
       </div>
     </section>

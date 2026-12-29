@@ -4,8 +4,8 @@ import { TONO } from "@/content/modulos";
 import { COMO_EMPEZAR, PLANES, PREGUNTAS_PLANES } from "@/content/planes";
 import { EncabezadoSeccion } from "./Piezas";
 
-/* Página de planes SIN precios: dos tarjetas con lo que incluye cada una, cómo se llega a la propuesta
- * y preguntas cortas. Poco texto. */
+/* Página de planes: dos tarjetas con el precio, lo que incluye cada una, cómo empezar y preguntas cortas.
+ * Un solo botón principal por tarjeta (la prueba gratis). Poco texto. */
 export function TarjetasPlanes() {
   return (
     <section className="section pt-0" aria-label="Planes">
@@ -26,6 +26,10 @@ export function TarjetasPlanes() {
                 ) : null}
                 <h2 className="text-[1.6rem] font-extrabold leading-tight tracking-tight">{p.nombre}</h2>
                 <p className="mt-1 font-semibold">{p.frase}</p>
+                <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
+                  <span className="text-[2rem] font-extrabold leading-none tracking-tight">{p.precio.valor}</span>
+                  <span className="font-semibold text-muted">{p.precio.detalle}</span>
+                </p>
                 <ul className="mb-auto mt-6 space-y-2.5">
                   {p.incluye.map((x) => (
                     <li key={x} className="flex items-start gap-2.5">
@@ -34,17 +38,22 @@ export function TarjetasPlanes() {
                     </li>
                   ))}
                 </ul>
-                <Link href={p.cta.href} className={`btn mt-7 self-start ${p.destacado ? "btn-pink" : "btn-ink"}`}>
+                <a href={p.cta.href} data-track="clic_prueba_gratis" className="btn btn-pink mt-7 self-start">
                   {p.cta.texto}
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </Link>
+                </a>
+                {p.secundario ? (
+                  <Link href={p.secundario.href} data-acomp="1" className="mt-3 self-start font-bold underline underline-offset-2">
+                    {p.secundario.texto}
+                  </Link>
+                ) : null}
               </div>
             );
           })}
         </div>
 
         <div data-reveal className="card mx-auto mt-8 max-w-4xl p-6">
-          <h3 className="text-[1.15rem] font-extrabold">¿Cómo se arma el precio?</h3>
+          <h3 className="text-[1.15rem] font-extrabold">¿Cómo empiezo?</h3>
           <ul className="mt-3 space-y-2.5">
             {COMO_EMPEZAR.map((c) => (
               <li key={c} className="flex items-start gap-2.5">

@@ -6,7 +6,7 @@ import { metaPagina } from "@/lib/meta";
 export const metadata = metaPagina({
   titulo: "Planes del sistema",
   descripcion:
-    "Dos formas de usar el Sistema MBK: solo el sistema (ventas, stock, caja, turnos y clientes) o con el acompañamiento de Belén Klundt y su equipo. Te armamos una propuesta según tu negocio.",
+    "Dos formas de usar el Sistema MBK: solo el sistema (ventas, stock, caja, turnos y clientes) o con el acompañamiento de Belén Klundt y su equipo. Desde $26.000 por mes, con 14 días de prueba gratis.",
   ruta: "/planes",
 });
 
@@ -25,7 +25,7 @@ export default function PlanesPagina() {
       />
       <TarjetasPlanes />
       <PreguntasPlanes />
-      <CtaCierre titulo="¿Querés verlo antes de elegir?" texto="Te mostramos el sistema con tu rubro, por WhatsApp o en persona. Sin compromiso." />
+      <CtaCierre titulo="¿Querés probarlo antes de elegir?" texto="Usalo 14 días gratis, sin tarjeta. Si preferís, escribinos y te lo mostramos con tu rubro." />
       <JsonLdMigas nombre="Planes" ruta="/planes" />
     </>
   );

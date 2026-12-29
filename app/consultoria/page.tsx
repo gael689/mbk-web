@@ -26,7 +26,7 @@ export default function ConsultoriaPagina() {
       />
       <Belen />
       <Consultoria />
-      <CtaCierre titulo="¿Querés que Belén y su equipo miren tu negocio?" texto="Contanos qué querés resolver y te escribimos por WhatsApp. Sin compromiso." />
+      <CtaCierre titulo="¿Querés que Belén y su equipo miren tu negocio?" texto="Contanos qué querés resolver y te escribimos por WhatsApp. Sin compromiso." ctaTexto="Solicitar demo" ctaHref="/?demo=1#probar" />
       <JsonLdMigas nombre="Consultoría" ruta="/consultoria" />
     </>
   );
