@@ -66,6 +66,7 @@ export function CtaCierre({
   texto?: string;
   ctaTexto?: string;
   ctaHref?: string;
+  conPrueba?: boolean;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-blue-strong py-14 text-white md:py-20" aria-label="Llamado a la acción">

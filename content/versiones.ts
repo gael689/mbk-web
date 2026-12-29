@@ -13,6 +13,63 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
   {
+    version: "1.23.0",
+    fecha: "2026-12-28",
+    titulo: "Empezar, más fácil",
+    cambios: [
+      "Al crear tu cuenta cargás lo que más vendés, una venta y un gasto, y ves cuánto te queda.",
+      "Ejemplos de tu rubro para practicar, que se borran con un botón.",
+      "La caja carga más rápido y Ventas muestra las últimas al instante.",
+    ],
+  },
+  {
+    version: "1.21.1",
+    fecha: "2026-12-23",
+    titulo: "El Inicio, más rápido",
+    cambios: [
+      "El Inicio pide todos sus datos de una sola vez.",
+      "Si hay una versión nueva, el sistema te avisa o se actualiza solo.",
+    ],
+  },
+  {
+    version: "1.21.0",
+    fecha: "2026-12-21",
+    titulo: "Acceso para tu contador",
+    cambios: [
+      "Autorizás a tu contador o administrador con su código, y le quitás el acceso cuando quieras.",
+      "Entra con su propio usuario, ve tus números del mes y baja el cierre en Excel.",
+    ],
+  },
+  {
+    version: "1.20.0",
+    fecha: "2026-12-21",
+    titulo: "Saldo a favor y cheques",
+    cambios: [
+      "Si un cliente te paga de más, el sobrante queda a favor para su próxima compra.",
+      "Cheques y eCheqs: la plata suma a la caja cuando se acredita, y te avisamos cuándo depositarlos.",
+    ],
+  },
+  {
+    version: "1.19.0",
+    fecha: "2026-12-21",
+    titulo: "La plata, en su fecha",
+    cambios: [
+      "El resultado del mes resta los gastos cuando los pagás, no cuando los cargás.",
+      "Tarjetas: ponés a cuántos días se acredita cada medio y ves lo que falta entrar.",
+    ],
+  },
+  {
+    version: "1.18.0",
+    fecha: "2026-12-21",
+    titulo: "Atajos y turnos perdidos",
+    cambios: [
+      "Atajos en el Inicio: venta, gasto, turno, cliente, cobrar y stock, a un toque.",
+      "Pagar solo una parte de un gasto pendiente.",
+      "Turnos: «No vino» y «Cancelado», sin tener que borrarlos.",
+      "Tus propios mensajes de WhatsApp para recordar cobros y turnos.",
+    ],
+  },
+  {
     version: "1.15.1",
     fecha: "2026-12-06",
     titulo: "Guías de lo nuevo",
@@ -183,6 +240,6 @@ export const VERSIONES: Version[] = [
 export const VERSION_ACTUAL = VERSIONES[0];
 
 /* La franja de arriba de todo. Cambiarla junto con la versión nueva; vacía, la franja no se muestra. */
-export const ANUNCIO_VERSION = "variantes, combos, códigos de barras y órdenes de trabajo";
+export const ANUNCIO_VERSION = "primeros pasos guiados, ejemplos de tu rubro y una caja más rápida";
 /* La misma franja en el celular: tiene que entrar en un renglón. */
-export const ANUNCIO_VERSION_CORTO = "códigos de barras y más";
+export const ANUNCIO_VERSION_CORTO = "primeros pasos guiados";
