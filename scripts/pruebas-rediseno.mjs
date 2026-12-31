@@ -9,6 +9,8 @@ const url = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
 const browser = await chromium.launch({ channel: process.env.CANAL ?? "msedge" });
 let fallas = 0;
 const ok = (n, bien, extra = "") => { if (!bien) fallas++; console.log(bien ? "  ok   " : "  FALLA", n, bien ? "" : extra); };
+// No se espera "networkidle": las precargas de Next que salen de la caché quedan como pendientes para Playwright.
+const cargar = async (p, u) => { await p.goto(u, { waitUntil: "load" }); await p.waitForTimeout(700); };
 async function abrir(ruta, ancho = 390) {
   const ctx = await browser.newContext({ viewport: { width: ancho, height: ancho < 700 ? 800 : 850 }, hasTouch: ancho < 700 });
   await ctx.addCookies([{ name: "mbk_cookies", value: "m0t0", url }]);
@@ -16,7 +18,7 @@ async function abrir(ruta, ancho = 390) {
   const errores = [];
   page.on("console", (m) => m.type() === "error" && errores.push(m.text()));
   page.on("pageerror", (e) => errores.push(String(e)));
-  await page.goto(url + ruta, { waitUntil: "networkidle" });
+  await cargar(page, url + ruta);
   return { ctx, page, errores };
 }
 
@@ -24,7 +26,7 @@ console.log("Guía de planes: los 8 caminos");
 const { ctx, page } = await abrir("/planes");
 const guia = page.locator("#guia");
 for (const belen of [1, 0]) for (const varios of [1, 0]) for (const propio of [1, 0]) {
-  await page.goto(url + "/planes", { waitUntil: "networkidle" });
+  await cargar(page, url + "/planes");
   await guia.getByRole("button", { name: belen ? "Sí, con Belén" : "No, me manejo por mi cuenta" }).click();
   await guia.getByRole("button", { name: varios ? "Más de uno" : "Uno, o vendo online" }).click();
   await guia.getByRole("button", { name: propio ? "Sí" : "No por ahora", exact: true }).click();
