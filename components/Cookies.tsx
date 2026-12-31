@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { alAbrirPreferencias, guardarConsentimiento, useConsentimiento, useCrudoConsentimiento } from "@/lib/consentimiento";
+import { abrirPreferenciasCookies, alAbrirPreferencias, guardarConsentimiento, useConsentimiento, useCrudoConsentimiento } from "@/lib/consentimiento";
+
+type VentanaPrevia = Window & { __mbkCookiesListo?: boolean; __mbkCookiesToque?: string };
 
 /* Aviso de cookies. Aparece solo si la persona nunca eligió (o desde "Configurar cookies"),
  * con "Rechazar" y "Aceptar" de igual peso, y la opción de elegir por tipo. Hasta que
- * elige, no se carga medición ni reproductores de terceros. */
+ * elige, no se carga medición ni reproductores de terceros. Viene en el HTML inicial; quien ya eligió
+ * no llega a verlo (CookiesPrevio.tsx lo oculta antes de pintar). */
 export function Cookies() {
   const crudo = useCrudoConsentimiento();
   const actual = useConsentimiento();
@@ -27,7 +30,19 @@ export function Cookies() {
     [actual],
   );
 
-  const visible = crudo === null || reabierto;
+  // Si tocaron un botón antes de que esto cargara, se cumple ahora (después de escuchar "abrir").
+  useEffect(() => {
+    const v = window as VentanaPrevia;
+    if (v.__mbkCookiesListo) return;
+    v.__mbkCookiesListo = true;
+    if (v.__mbkCookiesToque === "aceptar") guardarConsentimiento({ medicion: true, terceros: true });
+    else if (v.__mbkCookiesToque === "rechazar") guardarConsentimiento({ medicion: false, terceros: false });
+    else if (v.__mbkCookiesToque === "elegir") abrirPreferenciasCookies();
+  }, []);
+
+  // `undefined` = el HTML del servidor, donde todavía no se sabe.
+  const sinSaber = crudo === undefined;
+  const visible = sinSaber || crudo === null || reabierto;
   useEffect(() => {
     if (reabierto) caja.current?.focus();
   }, [reabierto]);
@@ -45,6 +60,8 @@ export function Cookies() {
       ref={caja}
       tabIndex={-1}
       role="dialog"
+      data-aviso={sinSaber ? "inicial" : "listo"}
+      data-nosnippet=""
       aria-modal="false"
       aria-labelledby="t-cookies"
       className="fixed bottom-3 left-3 right-3 z-[60] rounded-3xl border border-line bg-white p-4 sm:p-5 text-ink shadow-[var(--shadow-lift)] outline-none sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md"
@@ -87,14 +104,15 @@ export function Cookies() {
         </fieldset>
       ) : (
         <div className="mt-3 flex flex-wrap gap-2 sm:mt-4">
-          <button type="button" onClick={() => cerrar({ medicion: false, terceros: false })} className="btn btn-line btn-sm">
+          <button type="button" data-elige="rechazar" onClick={() => cerrar({ medicion: false, terceros: false })} className="btn btn-line btn-sm">
             Rechazar
           </button>
-          <button type="button" onClick={() => cerrar({ medicion: true, terceros: true })} className="btn btn-line btn-sm">
+          <button type="button" data-elige="aceptar" onClick={() => cerrar({ medicion: true, terceros: true })} className="btn btn-line btn-sm">
             Aceptar
           </button>
           <button
             type="button"
+            data-elige="elegir"
             onClick={() => {
               setMedicion(false);
               setTerceros(false);

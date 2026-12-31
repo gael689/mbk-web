@@ -73,6 +73,11 @@ body {
   box-shadow: 0 0 0 6px var(--color-ink);
 }
 
+/* Aviso de cookies: viene en el HTML y CookiesPrevio.tsx lo oculta antes de pintar si ya se eligió. */
+html[data-cookies="elegidas"] [data-aviso="inicial"] {
+  display: none;
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;

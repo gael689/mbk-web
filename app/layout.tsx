@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import { AvisoVersion } from "@/components/AvisoVersion";
 import { MedicionPaginas } from "@/components/MedicionPaginas";
 import { Cookies } from "@/components/Cookies";
+import { CookiesPrevio } from "@/components/CookiesPrevio";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Interacciones } from "@/components/Interacciones";
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-AR" className={poppins.variable}>
+    <html lang="es-AR" className={poppins.variable} suppressHydrationWarning>
       <body>
         <a href="#contenido" className="skip-link">
           Saltar al contenido
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppFlotante />
         <Interacciones />
         <IrAlAncla />
+        <CookiesPrevio />
         <Cookies />
         {/* Medición propia: cuenta visitas solo si la persona aceptó la medición. */}
         <MedicionPaginas />
