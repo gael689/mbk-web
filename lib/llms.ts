@@ -1,6 +1,7 @@
 import { FAQ } from "@/content/faq";
 import { SERVICIOS_CONSULTORIA } from "@/content/consultoria";
 import { INCLUYE_HOY, NOVEDADES } from "@/content/modulos";
+import { PRECIO_DESDE } from "@/content/planes";
 import { PLANILLAS } from "@/content/planillas";
 import { GUIAS } from "@/content/guias";
 import { HERRAMIENTAS } from "@/content/herramientas";
@@ -10,9 +11,11 @@ import {
   INSTAGRAM_URL,
   LOGIN_URL,
   PRIVACY_URL,
+  SIGNUP_URL,
   SITE_URL,
   STORE_URL,
   TERMS_URL,
+  TRIAL_DAYS,
   WHATSAPP_DISPLAY,
   YOUTUBE_URL,
 } from "@/content/site";
@@ -28,7 +31,7 @@ const RESUMEN =
 const ENLACES = `## Enlaces
 - Inicio: ${SITE_URL}/
 - El Sistema MBK (qué resuelve y cómo): ${SITE_URL}/sistema
-- Planes (sin precios publicados: se arma una propuesta por negocio): ${SITE_URL}/planes
+- Planes (desde ${PRECIO_DESDE} por mes, con ${TRIAL_DAYS} días de prueba gratis): ${SITE_URL}/planes
 - Consultoría y Belén Klundt: ${SITE_URL}/consultoria
 - Planillas: ${SITE_URL}/planillas
 - Preguntas frecuentes: ${SITE_URL}/preguntas
@@ -37,6 +40,7 @@ const ENLACES = `## Enlaces
 - Guías para emprendedores: ${SITE_URL}/guias
 - Calculadoras gratis: ${SITE_URL}/herramientas
 - Versiones del sistema (actual: ${VERSION_ACTUAL.version}): ${SITE_URL}/versiones
+- Crear una cuenta de prueba: ${SIGNUP_URL}
 - Sistema (iniciar sesión): ${LOGIN_URL}
 - Términos: ${TERMS_URL}
 - Privacidad: ${PRIVACY_URL}
@@ -49,7 +53,8 @@ const DATOS = `## Qué es y para quién
 - Problemas que resuelve: no saber si el negocio gana plata, no saber cuánto te deben, poner los precios a ojo, quedarse sin mercadería, no saber cuánta plata hay en caja, turnos que se pisan.
 - Hoy incluye: ${INCLUYE_HOY.join(", ").toLowerCase().replace("excel", "Excel")}.
 ${NOVEDADES.length ? `- Próximamente, todavía no disponible: ${NOVEDADES.join(", ").toLowerCase().replace("arca", "ARCA")}.\n` : ""}- Dos formas de usarlo: solo el sistema, o sistema + acompañamiento del equipo de MBK desde el panel de asesoría.
-- Costo: depende de cómo se use; se arma una propuesta según el negocio. Se puede pedir una demo antes de decidir.
+- Costo: solo el sistema, desde ${PRECIO_DESDE} por mes. Con acompañamiento, el precio se arma según el negocio.
+- Prueba gratis: ${TRIAL_DAYS} días, sin tarjeta. También se puede pedir una demo antes de decidir.
 - Ubicación: Bahía Blanca, Buenos Aires, Argentina.
 - Contacto: WhatsApp ${WHATSAPP_DISPLAY} o el formulario de ${SITE_URL}/#probar`;
 

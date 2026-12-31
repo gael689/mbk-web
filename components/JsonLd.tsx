@@ -10,11 +10,17 @@ import {
   WHATSAPP_NUMBER,
   YOUTUBE_URL,
 } from "@/content/site";
+import { PRECIO_DESDE_ARS } from "@/content/planes";
 import { VERSION_ACTUAL } from "@/content/versiones";
 
 /* Datos estructurados (schema.org) en un solo @graph. Los @id cuelgan de
- * SITE_URL, el host canónico. No se declara teléfono, precio ni valoraciones:
- * nada que no esté comprobado. */
+ * SITE_URL, el host canónico. Solo se declara lo que la web muestra y está comprobado
+ * (el precio de entrada sale de content/planes.ts); sin valoraciones. */
+
+/* La organización, con nombre y dirección: el nodo completo está solo en la portada, y quien lee
+ * una página suelta (Google o una IA) no puede resolver un @id que no está ahí. */
+const ORGANIZACION = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL };
+
 export function JsonLd() {
   const org = `${SITE_URL}/#organization`;
   const persona = `${SITE_URL}/#belen-klundt`;
@@ -79,6 +85,14 @@ export function JsonLd() {
         publisher: { "@id": org },
         creator: { "@id": persona },
         audience: { "@type": "Audience", audienceType: "Emprendedores y pymes" },
+        // Precio de entrada ("desde"), no precio fijo: por eso lowPrice y minPrice.
+        offers: {
+          "@type": "AggregateOffer",
+          url: `${SITE_URL}/planes`,
+          lowPrice: PRECIO_DESDE_ARS,
+          priceCurrency: "ARS",
+          priceSpecification: { "@type": "UnitPriceSpecification", minPrice: PRECIO_DESDE_ARS, priceCurrency: "ARS", unitCode: "MON", unitText: "por mes" },
+        },
         featureList: [
           "Registro de ventas y cobros",
           "Caja por medio de pago",
@@ -153,7 +167,7 @@ export function JsonLdFaq() {
     "@id": `${SITE_URL}/preguntas#faq`,
     url: `${SITE_URL}/preguntas`,
     inLanguage: "es-AR",
-    publisher: { "@id": `${SITE_URL}/#organization` },
+    publisher: ORGANIZACION,
     mainEntity: FAQ.map((f) => ({
       "@type": "Question",
       name: f.q,
@@ -187,7 +201,7 @@ export function JsonLdPreguntas({ ruta, preguntas }: { ruta: string; preguntas: 
     "@id": `${SITE_URL}${ruta}#faq`,
     url: `${SITE_URL}${ruta}`,
     inLanguage: "es-AR",
-    publisher: { "@id": `${SITE_URL}/#organization` },
+    publisher: ORGANIZACION,
     mainEntity: preguntas.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   });
 }
@@ -204,8 +218,8 @@ export function JsonLdArticulo({ ruta, titulo, descripcion, fecha }: { ruta: str
     inLanguage: "es-AR",
     datePublished: fecha,
     dateModified: fecha,
-    author: { "@id": `${SITE_URL}/#organization` },
-    publisher: { "@id": `${SITE_URL}/#organization` },
+    author: ORGANIZACION,
+    publisher: ORGANIZACION,
     image: `${SITE_URL}${ruta}/opengraph-image`,
   });
 }
@@ -220,7 +234,7 @@ export function JsonLdRubro({ ruta, nombre, descripcion }: { ruta: string; nombr
     serviceType: "Sistema de gestión online",
     description: descripcion,
     url: `${SITE_URL}${ruta}`,
-    provider: { "@id": `${SITE_URL}/#organization` },
+    provider: ORGANIZACION,
     areaServed: { "@type": "Country", name: "Argentina" },
     audience: { "@type": "Audience", audienceType: nombre },
     inLanguage: "es-AR",
@@ -242,7 +256,7 @@ export function JsonLdHerramienta({ ruta, nombre, descripcion, fecha }: { ruta: 
     isAccessibleForFree: true,
     inLanguage: "es-AR",
     dateModified: fecha,
-    publisher: { "@id": `${SITE_URL}/#organization` },
+    publisher: ORGANIZACION,
     audience: { "@type": "Audience", audienceType: "Emprendedores y pymes" },
     image: `${SITE_URL}${ruta}/opengraph-image`,
   });

@@ -5,8 +5,10 @@
  * del sistema (mbksistema.com.ar/registro) y es el botón principal de toda la web. */
 import { SIGNUP_URL, TRIAL_DAYS } from "./site";
 
-/** Precio de entrada del plan Sistema, tal como se muestra. */
-export const PRECIO_DESDE = "$26.000";
+/** Precio de entrada del plan Sistema, en pesos por mes (también va a los datos para buscadores). */
+export const PRECIO_DESDE_ARS = 26000;
+/** El mismo precio, tal como se muestra. */
+export const PRECIO_DESDE = `$${new Intl.NumberFormat("es-AR").format(PRECIO_DESDE_ARS)}`;
 
 export type Plan = {
   id: string;

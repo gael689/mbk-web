@@ -1,6 +1,7 @@
 import { CtaCierre, SubHero } from "@/components/SubPagina";
-import { JsonLdMigas } from "@/components/JsonLd";
+import { JsonLdMigas, JsonLdPreguntas } from "@/components/JsonLd";
 import { PreguntasPlanes, TarjetasPlanes } from "@/components/Planes";
+import { PREGUNTAS_PLANES } from "@/content/planes";
 import { metaPagina } from "@/lib/meta";
 
 export const metadata = metaPagina({
@@ -27,6 +28,7 @@ export default function PlanesPagina() {
       <PreguntasPlanes />
       <CtaCierre titulo="¿Querés probarlo antes de elegir?" texto="Usalo 14 días gratis, sin tarjeta. Si preferís, escribinos y te lo mostramos con tu rubro." />
       <JsonLdMigas nombre="Planes" ruta="/planes" />
+      <JsonLdPreguntas ruta="/planes" preguntas={PREGUNTAS_PLANES} />
     </>
   );
 }

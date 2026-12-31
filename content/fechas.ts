@@ -7,10 +7,10 @@ const WEB_V1_10 = "2026-11-05";
 export const ULTIMA_MODIFICACION = {
   home: "2026-12-28",
   sistema: WEB_V1_10,
-  planes: "2026-12-07",
+  planes: "2026-12-13",
   consultoria: "2026-10-06",
   planillas: "2026-10-06",
-  preguntas: WEB_V1_10,
+  preguntas: "2026-12-13",
   cookies: "2026-10-06",
   privacidad: "2026-10-06",
   rubros: WEB_V1_10,

@@ -5,6 +5,8 @@ import { whatsappUrl } from "@/content/site";
 export const metadata: Metadata = {
   title: "Dejar de recibir mails",
   robots: { index: false, follow: false },
+  // Propio: si no, hereda el de la portada.
+  alternates: { canonical: "/baja" },
 };
 
 /* Baja de los mails de presentación de MBK. El link del mail trae ?t=<token>; la baja se confirma
