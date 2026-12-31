@@ -33,9 +33,33 @@ function origenDeLaVisita(): { referrer?: string; utm_source?: string; utm_mediu
   return out;
 }
 
+/* Las visitas del equipo no se cuentan. Cada uno abre la web UNA vez con ?equipo=1 en cada navegador
+ * que usa (?equipo=0 lo deshace) y queda una marca local en ese navegador: no viaja a ningún lado. */
+const EQUIPO = "mbk_equipo";
+
+export function anotarEquipo() {
+  try {
+    const v = new URLSearchParams(window.location.search).get("equipo");
+    if (v !== "1" && v !== "0") return;
+    if (v === "1") window.localStorage.setItem(EQUIPO, "1");
+    else window.localStorage.removeItem(EQUIPO);
+    console.info(v === "1" ? "MBK: las visitas de este navegador ya no se cuentan." : "MBK: las visitas de este navegador se vuelven a contar.");
+  } catch {
+    /* sin almacenamiento local no se puede marcar */
+  }
+}
+
+function esEquipo(): boolean {
+  try {
+    return window.localStorage.getItem(EQUIPO) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function registrar(evento: EventoWeb, _datos?: Record<string, string>) {
   try {
-    if (!leerConsentimiento()?.medicion) return;
+    if (!leerConsentimiento()?.medicion || esEquipo()) return;
     void fetch("/api/medir", {
       method: "POST",
       keepalive: true,
