@@ -6,10 +6,10 @@ import { PanelVivo } from "./PanelVivo";
  * ver README). En el celular va el panel solo: dos pantallas ahí no se leen. */
 export function EscenaSistema() {
   return (
-    <div className="grilla-puntos relative isolate overflow-hidden rounded-[1.75rem] bg-ink shadow-[var(--shadow-lift)] md:rounded-[2rem]">
+    <div className="luces relative isolate overflow-hidden rounded-[1.75rem] border border-white shadow-[var(--shadow-lift)] md:rounded-[2rem]">
       <PanelVivo>
         <div className="hidden w-[31%] shrink-0 self-end md:block">
-          <div className="-mb-24 overflow-hidden rounded-[1.6rem] border-[5px] border-[#3a3633] bg-white">
+          <div className="-mb-24 overflow-hidden rounded-[1.6rem] border-[5px] border-white shadow-[var(--shadow-soft)] bg-white">
             <Image
               src="/capturas/web/celular.webp"
               alt="Cargar una venta desde el celular en el Sistema MBK (datos de ejemplo)"

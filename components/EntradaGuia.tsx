@@ -7,7 +7,7 @@ export function EntradaGuia() {
   const p = GUIA[0];
   const boton = "btn flex-1 border-white/40 text-white hover:border-white hover:bg-white hover:text-ink md:flex-none";
   return (
-    <div data-reveal className="on-dark grilla-puntos mx-auto mt-5 flex max-w-4xl flex-col overflow-hidden rounded-[2rem] bg-ink text-white md:flex-row md:items-center md:gap-8 md:pr-8">
+    <div data-reveal className="on-dark grilla-puntos mx-auto mt-5 flex max-w-4xl flex-col overflow-hidden rounded-[2rem] noche text-white md:flex-row md:items-center md:gap-8 md:pr-8">
       <div className="order-2 self-center md:order-none md:self-end md:pl-6">
         <Avatar mood="saluda" says={p.pregunta} className="h-36 w-36 md:h-44 md:w-44" />
       </div>

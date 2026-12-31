@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "@/content/iconos";
 import { MENU, MENU_DIRECTO, type GrupoMenu, type ItemMenu } from "@/content/menu";
 import { NOVEDADES } from "@/content/modulos";
+import { fotoRubro } from "@/content/rubros-fotos";
 import { VERSION_ACTUAL } from "@/content/versiones";
 import { Desplegable, MenuPrincipal } from "./Desplegable";
 import { PantallaEscaner } from "./mockups/Pantallitas";
@@ -25,24 +27,28 @@ function Enlace({ item, children, className }: { item: ItemMenu; children: React
 /* Panel de escritorio: ícono y nombre, nada más. El del sistema lleva a la izquierda una pantallita de lo nuevo. */
 function Panel({ grupo }: { grupo: GrupoMenu }) {
   const conVitrina = grupo.id === "sistema";
-  const largo = grupo.items.length > 5;
+  const conFotos = grupo.id === "rubros";
   return (
-    <div className={`mx-auto overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-[var(--shadow-lift)] ${conVitrina ? "grid max-w-[60rem] grid-cols-[16rem_1fr]" : largo ? "max-w-[44rem]" : "max-w-[34rem]"}`}>
+    <div className={`mx-auto overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-[var(--shadow-lift)] ${conVitrina ? "grid max-w-[70rem] grid-cols-[19rem_1fr]" : conFotos ? "max-w-[66rem]" : "max-w-[46rem]"}`}>
         {conVitrina ? (
-          <Link href="/versiones" className="on-dark grilla-puntos flex flex-col justify-between gap-4 bg-ink p-5 text-white">
-            <span className="text-[0.78rem] font-bold uppercase tracking-[0.14em] text-white/70">Nuevo · versión {VERSION_ACTUAL.version}</span>
+          <Link href="/versiones" className="luces flex flex-col justify-between gap-4 p-6 text-ink">
+            <span className="text-[0.78rem] font-bold uppercase tracking-[0.14em] text-muted">Nuevo · versión {VERSION_ACTUAL.version}</span>
             <PantallaEscaner />
             <span className="inline-flex items-center gap-1.5 text-[0.95rem] font-bold">
               Ver novedades <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </span>
           </Link>
         ) : null}
-        <div className="p-4">
-          <ul className="grid grid-cols-2 gap-1">
+        <div className="p-6">
+          <ul className={`grid gap-1.5 ${conFotos ? "grid-cols-3" : "grid-cols-2"}`}>
             {grupo.items.map((i) => (
               <li key={i.href}>
-                <Enlace item={i} className="flex min-h-14 items-center gap-3 rounded-2xl p-2 font-semibold leading-snug transition-colors hover:bg-blue-soft">
-                  <OrbIcono Icon={i.Icon} tono={i.tono} size={36} />
+                <Enlace item={i} className="flex min-h-[4.5rem] items-center gap-3.5 rounded-2xl p-2.5 text-[1.05rem] font-semibold leading-snug transition-colors hover:bg-blue-soft">
+                  {conFotos ? (
+                    <Image src={fotoRubro(i.href.split("/").pop()!, 1)} alt="" width={144} height={112} sizes="80px" className="h-14 w-[4.5rem] shrink-0 rounded-xl object-cover" />
+                  ) : (
+                    <OrbIcono Icon={i.Icon} tono={i.tono} size={44} />
+                  )}
                   <span className="flex flex-wrap items-center gap-x-2">
                     {i.t}
                     {i.nuevo ? <TagNuevo /> : null}

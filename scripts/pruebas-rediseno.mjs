@@ -22,6 +22,7 @@ async function abrir(ruta, ancho = 390) {
   return { ctx, page, errores };
 }
 
+if (!process.env.RUTAS) {
 console.log("Guía de planes: los 8 caminos");
 const { ctx, page } = await abrir("/planes");
 const guia = page.locator("#guia");
@@ -64,15 +65,28 @@ console.log("Teclado y llegada desde la portada");
 console.log("Panel vivo y pantallitas");
 {
   const t = await abrir("/");
-  await t.page.getByRole("button", { name: "Tortas" }).click();
-  ok("cambia el rubro y el enlace", (await t.page.locator("#inicio a[href='/rubros/pastelerias']").count()) === 1 && (await t.page.getByRole("button", { name: "Tortas" }).getAttribute("aria-pressed")) === "true");
+  const rubro = t.page.locator("[aria-controls=rubros-ejemplo]");
+  await rubro.click();
+  ok("el desplegable trae los nueve rubros", (await t.page.locator("#rubros-ejemplo button").count()) === 9 && !(await t.page.locator("#rubros-ejemplo").innerText()).includes("Tortas"));
+  await t.page.keyboard.press("Escape");
+  ok("Escape lo cierra", !(await t.page.locator("#rubros-ejemplo").isVisible()));
+  await rubro.click(); await t.page.locator("#rubros-ejemplo").getByRole("button", { name: "Pastelería" }).click();
+  ok("cambia el rubro y el enlace", (await t.page.locator("#inicio a[href='/rubros/pastelerias']").count()) === 1 && (await rubro.innerText()).includes("Pastelería"));
+  await t.page.goto(url + "/rubros/pastelerias"); await t.page.waitForTimeout(700);
+  await t.page.locator("#cq-precio").fill("10000"); await t.page.locator("#cq-costo").fill("4000"); await t.page.locator("#cq-cantidad").fill("10");
+  ok("la cuenta del rubro: 10.000 - 4.000, por 10", /6\.000[^]*60\.000/.test(await t.page.locator("[data-prueba=cuanto-queda]").innerText()));
+  await t.page.locator("#cq-costo").fill("12000");
+  ok("la cuenta avisa si se pierde plata", (await t.page.locator("[data-prueba=cuanto-queda]").innerText()).includes("Perdés"));
   await t.page.goto(url + "/sistema#ordenes"); await t.page.waitForTimeout(2600);
   const c = await t.page.evaluate(() => { const r = document.querySelector("#ordenes").getBoundingClientRect(); return [r.left, r.right, r.top]; });
   ok("/sistema#ordenes deja la tarjeta a la vista en el celular", c[0] >= 0 && c[1] <= 390 && c[2] > 0 && c[2] < 500, c.join());
   await t.ctx.close();
 }
+}
 console.log("Desborde, consola y accesibilidad");
-for (const ruta of ["/", "/planes", "/sistema", "/consultoria", "/rubros/pastelerias", "/preguntas", "/herramientas", "/bahia-blanca"]) for (const ancho of [360, 390, 768, 1366]) {
+// RUTAS=/a,/b prueba solo esas páginas (para correr varias tandas a la vez).
+const RUTAS = process.env.RUTAS?.split(",") ?? ["/", "/planes", "/sistema", "/consultoria", "/rubros/pastelerias", "/preguntas", "/herramientas", "/bahia-blanca", "/rubros", ...["indumentaria-y-lenceria", "gastronomia", "estetica-y-belleza", "peluquerias-y-barberias", "comercios", "servicios-y-oficios", "veterinarias", "emprendimientos-artesanales"].map((s) => "/rubros/" + s)];
+for (const ruta of RUTAS) for (const ancho of [360, 390, 768, 1366]) {
   const t = await abrir(ruta, ancho);
   const alto = await t.page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < alto + 2000; y += 500) { await t.page.evaluate((v) => window.scrollTo(0, v), y); await t.page.waitForTimeout(40); }

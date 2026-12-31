@@ -1,119 +1,87 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowRight, Check } from "@/content/iconos";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowRight, Check, ChevronDown } from "@/content/iconos";
+import { TONO } from "@/content/modulos";
 import { PANEL } from "@/content/panel";
+import { TarjetaVentas } from "./TarjetaVentas";
 
-const n = (v: number) => v.toLocaleString("es-AR");
-
-/** Tres valores apilados: la tira sube un lugar con cada venta (globals.css, "Panel vivo"). */
-function Sube({ valores, alto }: { valores: number[]; alto: string }) {
-  return (
-    <span className="pv-ventana inline-block overflow-hidden align-bottom tabular-nums" style={{ height: alto, lineHeight: alto }}>
-      <span className="pv-sube block">
-        {valores.map((v, i) => (
-          <span key={i} className="block whitespace-nowrap" style={{ height: alto }}>
-            $ {n(v)}
-          </span>
-        ))}
-      </span>
-    </span>
-  );
-}
-
-/* La promesa de la portada, hecha pantalla: entra una venta y se mueve lo que te queda. Se elige el rubro
- * y cada uno lleva a su página. La pantalla es un dibujo con datos de ejemplo (aria-hidden); las animaciones
- * son CSS puro. `children` va al lado del panel (la captura real, desde tablet). */
+/* La promesa de la portada, hecha pantalla. Se elige el rubro en el desplegable y cada uno lleva a su página.
+ * `children` va al lado del panel (la captura real, desde tablet). */
 export function PanelVivo({ children }: { children?: ReactNode }) {
   const [i, setI] = useState(0);
+  const [abierto, setAbierto] = useState(false);
+  const caja = useRef<HTMLDivElement>(null);
+  const boton = useRef<HTMLButtonElement>(null);
   const r = PANEL[i];
-  const suma = (k: "vendido" | "costo") => r.ventas.map((_, j) => r.ventas.slice(0, j + 1).reduce((t, v) => t + v[k], 0));
-  const vendido = suma("vendido");
-  const costo = suma("costo");
-  const queda = vendido.map((v, j) => v - costo[j]);
-  const total = vendido[2];
+
+  useEffect(() => {
+    if (!abierto) return;
+    const afuera = (e: PointerEvent) => !caja.current?.contains(e.target as Node) && setAbierto(false);
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setAbierto(false);
+      boton.current?.focus();
+    };
+    document.addEventListener("pointerdown", afuera);
+    window.addEventListener("keydown", tecla);
+    return () => {
+      document.removeEventListener("pointerdown", afuera);
+      window.removeEventListener("keydown", tecla);
+    };
+  }, [abierto]);
 
   return (
-    <div className="on-dark flex h-full flex-col p-3 text-white sm:p-5">
-      <div role="group" aria-label="Elegí un rubro de ejemplo" className="flex gap-1 rounded-full bg-white/10 p-1">
-        {PANEL.map((p, j) => (
-          <button
-            key={p.slug}
-            type="button"
-            aria-pressed={j === i}
-            onClick={() => setI(j)}
-            className={`min-h-11 flex-auto rounded-full px-1.5 text-[0.82rem] min-[380px]:px-2 min-[380px]:text-[0.88rem] font-semibold transition-colors sm:text-[0.95rem] ${j === i ? "bg-white text-ink" : "text-white/85 hover:bg-white/10"}`}
-          >
-            {p.corto}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-3 flex gap-4 sm:mt-4">
-      <div key={r.slug} className="min-w-0 flex-1 overflow-hidden rounded-[1.25rem] bg-white text-ink" aria-hidden="true">
-        <div className="flex items-center justify-between border-b border-line px-4 py-2.5 text-[0.86rem]">
-          <span className="font-semibold">Ventas de hoy</span>
-          <span className="text-muted">Datos de ejemplo</span>
-        </div>
-
-        <div className="px-4 pt-3.5">
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <p className="text-[0.86rem] font-semibold text-green-strong">Te queda</p>
-              <p className="text-[2.35rem] font-extrabold tracking-tight text-green-strong sm:text-[2.7rem]">
-                <Sube valores={queda} alto="1.15em" />
-              </p>
-            </div>
-            <div className="pb-1.5 text-right text-[0.86rem]">
-              <p className="text-muted">Vendiste</p>
-              <p className="font-semibold">
-                <Sube valores={vendido} alto="1.5em" />
-              </p>
-            </div>
-          </div>
-
-          {/* Lo vendido, partido en lo que costó y lo que queda. */}
-          <div className="mt-2 h-3 overflow-hidden rounded-full bg-cream">
-            <div className="pv-barra flex h-full w-full origin-left" style={{ "--a": vendido[0] / total, "--b": vendido[1] / total } as CSSProperties}>
-              <span className="h-full bg-green" style={{ width: `${(queda[2] / total) * 100}%` }} />
-              <span className="h-full flex-1 bg-orange/70" />
-            </div>
-          </div>
-          <div className="mt-1.5 flex justify-between text-[0.8rem] text-muted">
-            <span className="flex items-center gap-1.5">
-              <i className="h-2 w-2 rounded-full bg-green" /> Resultado
-            </span>
-            <span className="flex items-center gap-1.5">
-              <i className="h-2 w-2 rounded-full bg-orange/70" /> Costos
-            </span>
-          </div>
-        </div>
-
-        <ul className="mt-2.5 px-4 pb-2">
-          {r.ventas.map((v, j) => (
-            <li key={v.que} className="border-t border-line">
-              <div className={`pv-fila pv-fila-${j + 1} flex items-center gap-3 py-2`}>
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-green-soft text-green-strong">
-                  <Check className="h-3.5 w-3.5" strokeWidth={3} />
+    <div className="flex h-full flex-col p-3 text-ink sm:p-5">
+      <div ref={caja} className="relative z-10" onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node) && setAbierto(false)}>
+        <button
+          ref={boton}
+          type="button"
+          aria-expanded={abierto}
+          aria-controls="rubros-ejemplo"
+          onClick={() => setAbierto((v) => !v)}
+          className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-white/85 px-3 text-left shadow-[var(--shadow-soft)] transition-colors hover:bg-white"
+        >
+          <span className={`orb h-9 w-9 shrink-0 ${TONO[r.tono].solid}`}>
+            <r.Icon className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block text-[0.82rem] text-muted">Tu rubro</span>
+            <span className="block truncate text-[1.05rem] font-bold">{r.corto}</span>
+          </span>
+          <ChevronDown className={`h-5 w-5 shrink-0 transition-transform duration-200 ${abierto ? "rotate-180" : ""}`} aria-hidden="true" />
+        </button>
+        <ul id="rubros-ejemplo" hidden={!abierto} aria-label="Elegí un rubro de ejemplo" className="desplegado absolute inset-x-0 top-full mt-2 grid max-h-[20.8rem] grid-cols-1 gap-0.5 overflow-y-auto overscroll-contain rounded-2xl bg-white p-2 shadow-[var(--shadow-lift)] min-[430px]:grid-cols-2">
+          {PANEL.map((p, j) => (
+            <li key={p.slug}>
+              <button
+                type="button"
+                aria-pressed={j === i}
+                onClick={() => {
+                  setI(j);
+                  setAbierto(false);
+                  boton.current?.focus();
+                }}
+                className={`flex min-h-12 w-full items-center gap-3 rounded-xl px-2 text-left font-semibold leading-tight transition-colors ${j === i ? "bg-pink-soft" : "hover:bg-blue-soft"}`}
+              >
+                <span className={`orb h-8 w-8 shrink-0 ${TONO[p.tono].solid}`}>
+                  <p.Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block truncate text-[0.95rem] font-semibold">{v.que}</span>
-                  <span className="block text-[0.8rem] text-muted">{v.medio}</span>
-                </span>
-                <span className="text-right leading-tight">
-                  <span className="block text-[0.95rem] font-semibold tabular-nums">$ {n(v.vendido)}</span>
-                  <span className="block text-[0.8rem] font-semibold tabular-nums text-green-strong">+ {n(v.vendido - v.costo)}</span>
-                </span>
-              </div>
+                <span className="min-w-0 flex-1">{p.corto}</span>
+                {j === i ? <Check className="h-4 w-4 shrink-0 text-pink-strong" strokeWidth={3} aria-hidden="true" /> : null}
+              </button>
             </li>
           ))}
         </ul>
       </div>
-      {children}
+
+      <div className="mt-3 flex gap-4 sm:mt-4">
+        <TarjetaVentas key={r.slug} r={r} className="min-w-0 flex-1 shadow-[var(--shadow-soft)]" />
+        {children}
       </div>
 
-      <Link href={`/rubros/${r.slug}`} className="group mt-1 inline-flex self-stretch md:mr-[34%] lg:text-[0.95rem] min-h-12 items-center justify-between gap-2 px-2 font-semibold sm:mt-2">
+      <Link href={`/rubros/${r.slug}`} className="group mt-1 inline-flex min-h-12 items-center justify-between gap-2 self-stretch px-2 font-bold sm:mt-2 md:mr-[34%] lg:text-[0.95rem]">
         {r.enlace}
         <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
       </Link>

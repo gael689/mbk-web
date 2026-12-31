@@ -8,7 +8,14 @@ import type { Tono } from "./modulos";
  *
  * `modulo` de cada problema: la sección del sistema que lo resuelve (se muestra como chip).
  * `dia`: un día cualquiera del rubro, en pasos cortos. Es un ejemplo, no un caso real. */
-export type RubroProblema = { modulo: string; problema: string; hace: string; gana: string };
+export type RubroProblema = {
+  modulo: string;
+  /** Módulo cuya pantalla lo ilustra, si no es el propio. */
+  vista?: string;
+  problema: string;
+  hace: string;
+  gana: string;
+};
 export type RubroFaq = { q: string; a: string };
 
 export type Rubro = {
@@ -311,6 +318,7 @@ export const RUBROS: Rubro[] = [
       },
       {
         modulo: "Ventas",
+        vista: "Stock",
         problema: "“Vendo shampoo, ceras y productos de barba, y no llevo cuántos me quedan.”",
         hace: "Los productos se venden desde el mismo sistema, con stock que baja solo y aviso cuando queda poco.",
         gana: "Vender productos sin perder el hilo del inventario.",
@@ -368,12 +376,14 @@ export const RUBROS: Rubro[] = [
       },
       {
         modulo: "Stock",
+        vista: "Escáner",
         problema: "“Llega mercadería y nunca sé qué compré, a quién y cuánto pagué.”",
         hace: "Cargás cada compra a un proveedor, con su fecha, y opcionalmente con el número de remito o factura y el costo. Todo queda en un historial.",
         gana: "Saber qué entró, qué salió y cuánto costó.",
       },
       {
         modulo: "Ventas",
+        vista: "Metas",
         problema: "“Vendo mucho de a poco y a fin de mes no sé si ganó el negocio.”",
         hace: "Registrás cada venta y cada gasto, y el Dashboard te muestra vendido, cobrado, gastos y resultado neto.",
         gana: "Un número claro al cierre del mes.",
@@ -496,6 +506,7 @@ export const RUBROS: Rubro[] = [
       },
       {
         modulo: "Ventas",
+        vista: "Productos",
         problema: "“Vendo por mostrador y por pedido, y no tengo claro qué es lo que más me deja.”",
         hace: "Cargás ventas y costos de cada producto y el sistema muestra el margen. Podés bajar los listados a Excel.",
         gana: "Saber qué productos y servicios sostienen el negocio.",

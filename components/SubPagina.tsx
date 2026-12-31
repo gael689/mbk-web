@@ -61,7 +61,7 @@ export function CtaCierre({
   conPrueba?: boolean;
 }) {
   return (
-    <section className="relative isolate overflow-hidden grilla-puntos bg-blue-strong py-14 text-white md:py-20" aria-label="Llamado a la acción">
+    <section className="relative isolate overflow-hidden banda-mbk py-14 text-white md:py-20" aria-label="Llamado a la acción">
       <div className="wrap flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
           <p className="h3">{titulo}</p>

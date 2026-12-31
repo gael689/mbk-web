@@ -24,5 +24,10 @@ export function BarrasLogo({ className = "", animar = true }: { className?: stri
 
 /** Fondo de los encabezados: la misma trama de puntos de las bandas oscuras, que se pierde hacia abajo. */
 export function Trama({ className = "" }: { className?: string }) {
-  return <div className={`trama pointer-events-none absolute inset-0 -z-10 ${className}`} aria-hidden="true" />;
+  return (
+    <div className={`pointer-events-none absolute inset-0 -z-10 ${className}`} aria-hidden="true">
+      <div className="luces luces-pagina absolute inset-0" />
+      <div className="trama absolute inset-0" />
+    </div>
+  );
 }

@@ -16,7 +16,7 @@ const TARJETAS: { id: string; t: string; pantalla: ReactNode }[] = [
 /* Lo nuevo de la versión actual (en el celular, una fila que se desliza): banda oscura con pantallitas animadas y una sola acción. */
 export function LoNuevo() {
   return (
-    <section id="lo-nuevo" className="on-dark grilla-puntos relative isolate overflow-hidden bg-ink py-16 text-white md:py-24" aria-labelledby="t-nuevo">
+    <section id="lo-nuevo" className="on-dark grilla-puntos relative isolate overflow-hidden noche py-16 text-white md:py-24" aria-labelledby="t-nuevo">
       <div className="wrap">
         <header className="mb-10 md:mb-12" data-reveal>
           <span className="tag">Versión {VERSION_ACTUAL.version}</span>

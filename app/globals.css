@@ -724,3 +724,123 @@ main > :first-child::before {
   font-size: 0.8em;
   flex: none;
 }
+
+/* ── Luces de MBK ──────────────────────────────────────────────────────────
+ * El fondo del alta del sistema, con los colores del logo muy diluidos. Son degradés, no `blur`: no pesan. */
+.luces {
+  background:
+    radial-gradient(70% 75% at 0% 0%, rgb(228 46 154 / 0.36), transparent 72%),
+    radial-gradient(70% 80% at 100% 4%, rgb(124 77 255 / 0.34), transparent 72%),
+    radial-gradient(90% 60% at 40% 108%, rgb(27 115 185 / 0.34), transparent 72%),
+    radial-gradient(45% 45% at 100% 88%, rgb(241 88 37 / 0.2), transparent 72%),
+    #fdfaff;
+}
+.luces-pagina {
+  opacity: 0.62;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+/* Las bandas oscuras: la noche del logo en vez de negro. */
+.noche {
+  background:
+    radial-gradient(55% 90% at 0% 0%, rgb(228 46 154 / 0.34), transparent 70%),
+    radial-gradient(60% 90% at 100% 100%, rgb(27 115 185 / 0.5), transparent 70%),
+    #20124d;
+}
+.banda-mbk {
+  background: linear-gradient(105deg, var(--color-pink-strong), var(--color-violet-strong) 52%, var(--color-blue-strong));
+}
+.desplegado:not([hidden]) {
+  animation: rise 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ── Páginas por rubro ─────────────────────────────────────────────────────── */
+.deslizador {
+  appearance: none;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.deslizador::-webkit-slider-runnable-track {
+  height: 0.6rem;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--color-pink-strong), var(--color-violet-strong)) 0 / var(--v) 100% no-repeat, #ece7f5;
+}
+.deslizador::-moz-range-track {
+  height: 0.6rem;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--color-pink-strong), var(--color-violet-strong)) 0 / var(--v) 100% no-repeat, #ece7f5;
+}
+.deslizador::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-top: -0.55rem;
+  border-radius: 99px;
+  background: #fff;
+  border: 0.4rem solid var(--color-violet-strong);
+  box-shadow: 0 4px 12px rgb(60 30 120 / 0.3);
+}
+.deslizador::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 99px;
+  background: #fff;
+  border: 0.4rem solid var(--color-violet-strong);
+}
+main > section.sin-recorte {
+  content-visibility: visible;
+}
+/* Los problemas, como fichas que se apilan al bajar. Solo donde la ficha entra entera en la pantalla. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .ficha {
+    position: sticky;
+    top: calc(6.75rem + var(--i) * 0.9rem);
+  }
+}
+.linea-dia {
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .asoma {
+      animation: asoma linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 70%;
+    }
+    .se-abre {
+      animation: se-abre linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .palabras {
+      view-timeline: --palabras block;
+    }
+    .palabras > span {
+      animation: palabra linear both;
+      animation-timeline: --palabras;
+      animation-range: cover calc(12% + var(--i) * 2%) cover calc(20% + var(--i) * 2%);
+    }
+    .linea-dia {
+      animation: linea-dia linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 62%;
+    }
+  }
+}
+@keyframes asoma {
+  from { scale: 1.18; }
+  to { scale: 1; }
+}
+@keyframes se-abre {
+  from { clip-path: inset(12% 12% 12% 12% round 3rem); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+@keyframes palabra {
+  from { opacity: 0.18; }
+  to { opacity: 1; }
+}
+@keyframes linea-dia {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}

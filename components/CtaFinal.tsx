@@ -8,7 +8,7 @@ import { IconWhatsApp } from "./Marcas";
  * (demo) y WhatsApp quedan para quien prefiere que se lo muestren. */
 export function CtaFinal() {
   return (
-    <section id="probar" className="relative isolate overflow-hidden grilla-puntos bg-blue-strong py-16 text-white md:py-24" aria-labelledby="t-probar">
+    <section id="probar" className="relative isolate overflow-hidden banda-mbk py-16 text-white md:py-24" aria-labelledby="t-probar">
       <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <div data-reveal>
           <span className="tag">Probalo gratis</span>

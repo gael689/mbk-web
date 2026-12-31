@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "@/content/iconos";
 import { TILDES } from "@/content/funciones";
 import { NOVEDADES } from "@/content/modulos";
 import { EncabezadoSeccion, ListaTildes, OrbIcono, TagProximamente } from "./Piezas";
@@ -36,6 +38,15 @@ export function Incluye({ fondo = "bg-cream" }: { fondo?: string }) {
             ))}
           </ul>
         ) : null}
+        <p className="mt-8 flex flex-col gap-3 sm:flex-row" data-reveal>
+          <Link href="/sistema#como-funciona" className="btn btn-ink">
+            Conocé los módulos
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </Link>
+          <Link href="/rubros" className="btn btn-line">
+            Verlo en tu rubro
+          </Link>
+        </p>
       </div>
     </section>
   );

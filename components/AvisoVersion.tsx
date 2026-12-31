@@ -7,7 +7,7 @@ import { ANUNCIO_VERSION, ANUNCIO_VERSION_CORTO, VERSION_ACTUAL } from "@/conten
 export function AvisoVersion() {
   if (!ANUNCIO_VERSION) return null;
   return (
-    <aside aria-label="Novedades del sistema" className="on-dark bg-ink text-white">
+    <aside aria-label="Novedades del sistema" className="on-dark noche text-white">
       <Link href="/versiones" className="group flex min-h-11 items-center justify-center gap-x-1.5 px-4 py-1 text-center text-[0.86rem] leading-snug sm:text-[0.92rem]">
         <span className="mr-0.5 rounded-full bg-pink-strong px-2 py-0.5 text-[0.72rem] font-bold uppercase tracking-wider">Nuevo</span>
         <span className="whitespace-nowrap font-semibold">

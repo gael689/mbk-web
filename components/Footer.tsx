@@ -10,7 +10,7 @@ const enlace = "inline-flex min-h-11 items-center gap-2 rounded-full py-2 font-m
 /* 14 · Footer. Lo único que menciona a Gael es el crédito chico del final. */
 export function Footer() {
   return (
-    <footer className="on-dark bg-ink pb-24 pt-14 text-white md:pb-10">
+    <footer className="on-dark noche pb-24 pt-14 text-white md:pb-10">
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
           <div>

@@ -42,7 +42,7 @@ export function GuiaPlanes() {
     <section id="guia" className="pb-14 md:pb-20" aria-labelledby="t-guia">
       <div className="wrap">
         <div className="grid overflow-hidden rounded-[1.75rem] border-2 border-ink bg-white md:grid-cols-[17rem_1fr] lg:grid-cols-[21rem_1fr]">
-          <div className="grilla-puntos flex items-end justify-between gap-4 bg-ink px-5 pt-4 text-white md:flex-col md:items-center md:px-6 md:pt-8">
+          <div className="grilla-puntos flex items-end justify-between gap-4 noche px-5 pt-4 text-white md:flex-col md:items-center md:px-6 md:pt-8">
             <p className="self-center text-[1.15rem] font-extrabold leading-snug tracking-tight md:self-start md:text-[1.6rem]">Te ayudamos a elegir</p>
             <Avatar mood={listo ? "rie" : GESTOS[paso]} says={texto} className="h-28 w-28 md:h-60 md:w-60" />
           </div>
