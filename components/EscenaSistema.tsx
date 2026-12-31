@@ -30,7 +30,7 @@ export function EscenaSistema() {
               alt="El Dashboard del Sistema MBK en una notebook: ventas, cobros, gastos, resultado del mes, meta y medios de pago (datos de ejemplo)"
               fill
               priority
-              sizes="(min-width: 1024px) 45vw, 90vw"
+              sizes="(min-width: 1200px) 535px, (min-width: 1024px) 46vw, 85vw"
               className="object-cover object-top"
             />
           </div>
@@ -63,7 +63,7 @@ export function EscenaSistema() {
             src="/capturas/web/celular.webp"
             alt="Cargar una venta desde el celular en el Sistema MBK (datos de ejemplo)"
             fill
-            sizes="(min-width: 1024px) 12vw, 22vw"
+            sizes="(min-width: 1200px) 138px, (min-width: 1024px) 12vw, 22vw"
             className="object-cover object-top"
           />
         </div>

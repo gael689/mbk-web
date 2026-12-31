@@ -15,7 +15,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
           <div>
             <span className="inline-block rounded-2xl bg-white p-3">
-              <Image src="/logo.png" alt="MBK Consultoría" width={395} height={314} className="h-auto w-28" />
+              <Image src="/logo-chico.webp" alt="MBK Consultoría" width={240} height={191} unoptimized className="h-auto w-28" />
             </span>
             <p className="mt-4 max-w-xs text-[0.98rem] text-white/75">
               Sistema de gestión y consultoría para emprendedores y pymes. Bahía Blanca, Buenos Aires, Argentina.

@@ -12,6 +12,10 @@ await writeFile("public/logo.png", full);
 const meta = await sharp(full).metadata();
 console.log("logo", meta.width, meta.height);
 
+// 1b) El del encabezado y el pie, ya achicado (se ve a 75–112 px). Va sin pasar por el optimizador de
+// Next: con transparencia, achicarlo ahí daba un archivo más pesado que el original.
+await sharp(full).resize(240).webp({ quality: 80, alphaQuality: 60, effort: 6 }).toFile("public/logo-chico.webp");
+
 // 2) Solo el gráfico (barras + flecha), la parte de arriba del logo.
 const trimmed = sharp(full);
 const mark = await trimmed
