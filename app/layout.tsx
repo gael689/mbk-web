@@ -58,6 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>
+        {/* Al principio: así entra en el primer pintado aunque el resto del HTML siga llegando (y es lo primero con Tab). */}
+        <CookiesPrevio />
+        <Cookies />
         <AvisoVersion />
         <Header />
         <main id="contenido">{children}</main>
@@ -65,8 +68,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppFlotante />
         <Interacciones />
         <IrAlAncla />
-        <CookiesPrevio />
-        <Cookies />
         {/* Medición propia: cuenta visitas solo si la persona aceptó la medición. */}
         <MedicionPaginas />
       </body>
