@@ -43,7 +43,7 @@ export function PanelVivo({ children }: { children?: ReactNode }) {
             type="button"
             aria-pressed={j === i}
             onClick={() => setI(j)}
-            className={`min-h-11 flex-auto rounded-full px-2 text-[0.88rem] font-semibold transition-colors sm:text-[0.95rem] ${j === i ? "bg-white text-ink" : "text-white/85 hover:bg-white/10"}`}
+            className={`min-h-11 flex-auto rounded-full px-1.5 text-[0.82rem] min-[380px]:px-2 min-[380px]:text-[0.88rem] font-semibold transition-colors sm:text-[0.95rem] ${j === i ? "bg-white text-ink" : "text-white/85 hover:bg-white/10"}`}
           >
             {p.corto}
           </button>
@@ -113,7 +113,7 @@ export function PanelVivo({ children }: { children?: ReactNode }) {
       {children}
       </div>
 
-      <Link href={`/rubros/${r.slug}`} className="group mt-1 inline-flex self-stretch md:mr-[36%] min-h-12 items-center justify-between gap-2 px-2 font-semibold sm:mt-2">
+      <Link href={`/rubros/${r.slug}`} className="group mt-1 inline-flex self-stretch md:mr-[34%] lg:text-[0.95rem] min-h-12 items-center justify-between gap-2 px-2 font-semibold sm:mt-2">
         {r.enlace}
         <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
       </Link>

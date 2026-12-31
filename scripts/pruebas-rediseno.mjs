@@ -78,6 +78,11 @@ for (const ruta of ["/", "/planes", "/sistema", "/consultoria", "/rubros/pastele
   for (let y = 0; y < alto + 2000; y += 500) { await t.page.evaluate((v) => window.scrollTo(0, v), y); await t.page.waitForTimeout(40); }
   await t.page.waitForTimeout(1500);
   const sobra = await t.page.evaluate(() => { document.body.style.overflowX = "visible"; const s = document.documentElement.scrollWidth - innerWidth; document.body.style.overflowX = ""; return s; });
+  // Lo que se corta adentro de una sección con overflow-hidden no agranda la página: se mira aparte.
+  const cortado = await t.page.evaluate(() => [...document.querySelectorAll("main a, main button, main h1, main h2, main h3, main p, main li")].filter((e) => {
+    const r = e.getBoundingClientRect();
+    return r.width > 1 && r.right > innerWidth + 1 && !e.closest("[aria-hidden=true], .marquee-mask, .overflow-x-auto, .sr-only");
+  }).map((e) => e.innerText.slice(0, 30)));
   let violaciones = [];
   if (axe && (ancho === 390 || ancho === 1366)) {
     // Las animaciones se congelan en su final para medir el contraste de lo que se lee.
@@ -85,7 +90,7 @@ for (const ruta of ["/", "/planes", "/sistema", "/consultoria", "/rubros/pastele
     await t.page.evaluate(axe);
     violaciones = await t.page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] } })).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ") + " " + (n.any[0]?.message ?? "")).join(" ; ")}`));
   }
-  ok(`${ruta} ${ancho}`, sobra <= 0 && !t.errores.length && !violaciones.length, `desborde ${sobra} · ${t.errores.join("|")} · ${violaciones.join("\n        ")}`);
+  ok(`${ruta} ${ancho}`, sobra <= 0 && !cortado.length && !t.errores.length && !violaciones.length, `desborde ${sobra} · cortado ${cortado.slice(0, 5).join(", ")} · ${t.errores.join("|")} · ${violaciones.join("\n        ")}`);
   await t.ctx.close();
 }
 await browser.close();

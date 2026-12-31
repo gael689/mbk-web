@@ -22,7 +22,7 @@ export function Incluye({ fondo = "bg-cream" }: { fondo?: string }) {
                 <OrbIcono Icon={g.Icon} tono={g.tono} size={42} />
                 <h3 className="text-[1.2rem] font-extrabold leading-tight tracking-tight">{g.titulo}</h3>
               </div>
-              <ListaTildes items={g.items} className="mt-4 grid gap-x-3 hyphens-auto max-sm:grid-cols-[1.2fr_1fr] max-sm:[&_li]:text-[0.94rem] sm:block" />
+              <ListaTildes items={g.items} className="mt-4 grid gap-x-3 max-sm:grid-cols-[auto_auto] max-sm:[&_li]:text-[0.94rem] sm:block" />
             </li>
           ))}
         </ul>

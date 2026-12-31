@@ -11,7 +11,7 @@ export function Hero() {
     <section id="inicio" className="relative isolate overflow-hidden pb-12 pt-8 md:pb-16 md:pt-14">
       <Trama />
       {/* En el celular primero se ve el sistema y el botón; el párrafo queda abajo. En escritorio, en dos columnas. */}
-      <div className="wrap grid items-center lg:grid-cols-[1.04fr_0.96fr] lg:gap-8">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center lg:grid-cols-[1.04fr_0.96fr] lg:gap-8">
         <div className="contents lg:block">
           <span className="tag rise order-1 justify-self-start">Sistema MBK</span>
           <h1 className="display h1 rise order-1 mt-5" style={{ ["--d" as string]: "0.08s" }}>

@@ -9,7 +9,7 @@ import { IconWhatsApp } from "./Marcas";
 export function CtaFinal() {
   return (
     <section id="probar" className="relative isolate overflow-hidden grilla-puntos bg-blue-strong py-16 text-white md:py-24" aria-labelledby="t-probar">
-      <div className="wrap grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <div data-reveal>
           <span className="tag">Probalo gratis</span>
           <h2 id="t-probar" className="h2 mt-5">
@@ -25,7 +25,7 @@ export function CtaFinal() {
               data-track="clic_whatsapp"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white/70 px-6 py-2 font-bold hover:bg-white hover:text-ink"
+              className="inline-flex min-h-12 items-center gap-2.5 whitespace-nowrap max-[389px]:gap-2 max-[389px]:!px-4 max-[389px]:text-[0.95rem] rounded-full border-2 border-white/70 px-6 py-2 font-bold hover:bg-white hover:text-ink"
             >
               <IconWhatsApp className="h-6 w-6" />
               Prefiero escribir por WhatsApp
