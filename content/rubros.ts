@@ -1,4 +1,4 @@
-import { CalendarDays, Heart, Lightbulb, Package, ShoppingCart, Sparkles, Store, Tag, Users, type LucideIcon } from "./iconos";
+import { CalendarDays, Dumbbell, Gift, Hammer, Heart, Lightbulb, Package, ShoppingBasket, ShoppingCart, Sparkles, Store, Tag, Users, Wrench, type LucideIcon } from "./iconos";
 import type { Tono } from "./modulos";
 
 /* Una página por rubro (/rubros/<slug>): cada una con problemas, ejemplos y preguntas propias,
@@ -355,6 +355,71 @@ export const RUBROS: Rubro[] = [
     parecidos: ["estetica-y-belleza", "servicios-y-oficios"],
   },
   {
+    slug: "gimnasios-y-estudios",
+    nombre: "Gimnasios y estudios",
+    tuNegocio: "tu gimnasio",
+    tono: "violet",
+    Icon: Dumbbell,
+    titulo: "Sistema de gestión para gimnasios y estudios de pilates o yoga",
+    descripcion:
+      "Cuotas mensuales, quién te debe, clases con turno, venta de productos y resultado del mes para gimnasios, estudios de pilates, yoga y entrenadores.",
+    h1: ["Sistema para tu", "gimnasio o estudio"],
+    bajada: "Las cuotas que cobraste, las que faltan y lo que te cuesta abrir cada mes, desde el celular.",
+    citable:
+      "El Sistema MBK sirve a gimnasios, estudios de pilates o yoga y entrenadores para registrar las cuotas mensuales, ver quién debe, agendar clases particulares con seña, vender productos con su stock y conocer el resultado del mes. No controla el acceso ni los cupos de las clases. Lo creó una economista de Bahía Blanca.",
+    problemas: [
+      {
+        modulo: "Cobros y clientes",
+        problema: "“Entre los que pagan a principio de mes y los que pagan después, no sé quién me debe.”",
+        hace: "Cargás la cuota como un servicio mensual. Lo que falta cobrar queda en «Me deben», con el nombre de cada persona, y podés recordárselo por WhatsApp.",
+        gana: "Cobrar todas las cuotas sin perseguir a nadie de memoria.",
+      },
+      {
+        modulo: "Costos y gastos",
+        problema: "“Alquiler, luz, profes, máquinas: entra plata todo el mes y no sé qué queda.”",
+        hace: "Anotás cada gasto con su vencimiento y el sistema te avisa antes. El Dashboard lo resta de lo que cobraste.",
+        gana: "Saber cuánto deja el gimnasio después de pagar todo.",
+      },
+      {
+        modulo: "Servicios y turnos",
+        problema: "“Las clases particulares las anoto en el chat y a veces se me superponen.”",
+        hace: "Agendás cada clase como un turno, con su cliente, su precio y su seña, y ves cuáles están pagas.",
+        gana: "Una agenda clara para vos y para quien entrena.",
+      },
+      {
+        modulo: "Ventas",
+        vista: "Stock",
+        problema: "“Vendo agua, barritas y suplementos, y nunca sé cuántos quedan.”",
+        hace: "Los productos se venden desde el mismo sistema y el stock baja solo, con aviso cuando queda poco.",
+        gana: "Que el mostrador también deje ganancia.",
+      },
+    ],
+    diaTitulo: "Un mes en el gimnasio",
+    dia: [
+      "Los primeros días cargás las cuotas a medida que las cobrás, con su medio de pago.",
+      "A mitad de mes filtrás los clientes sin compras este mes y ves quién todavía no pagó.",
+      "Llega el vencimiento del alquiler: el sistema te avisa y lo marcás como pagado.",
+      "A fin de mes comparás cuánto entró, cuánto gastaste y si llegaste a tu meta.",
+    ],
+    usa: ["Cobros", "Clientes", "Servicios y turnos", "Costos y gastos", "Ventas", "Metas mensuales"],
+    faq: [
+      {
+        q: "¿La cuota se carga sola todos los meses?",
+        a: "No. Cada mes registrás la cuota cuando la cobrás o cuando la persona queda debiendo. Para hacerlo rápido, «Repetir esta venta» arma una igual, con el precio de hoy.",
+      },
+      {
+        q: "¿Controla el ingreso o los cupos de las clases?",
+        a: "No. El sistema es para la gestión del negocio: cuotas, cobros, turnos, gastos y resultado. No maneja molinetes ni cupos de clases grupales.",
+      },
+      {
+        q: "¿Puedo aumentar todas las cuotas juntas?",
+        a: "Sí. «Actualizar precios» sube todos los servicios por porcentaje, te muestra cómo queda cada uno antes de confirmar y se puede deshacer.",
+      },
+    ],
+    guias: ["caja-y-ganancia-no-son-lo-mismo", "como-organizar-los-turnos-de-tu-negocio"],
+    parecidos: ["estetica-y-belleza", "servicios-y-oficios"],
+  },
+  {
     slug: "comercios",
     nombre: "Comercios",
     tuNegocio: "tu comercio",
@@ -421,6 +486,200 @@ export const RUBROS: Rubro[] = [
     parecidos: ["indumentaria-y-lenceria", "veterinarias"],
   },
   {
+    slug: "kioscos-y-almacenes",
+    nombre: "Kioscos y almacenes",
+    tuNegocio: "tu kiosco o almacén",
+    tono: "orange",
+    Icon: ShoppingBasket,
+    titulo: "Sistema de gestión para kioscos, almacenes y despensas",
+    descripcion:
+      "Ventas rápidas con lector de códigos, stock con avisos, fiado anotado y caja por medio de pago para kioscos, almacenes, despensas y dietéticas.",
+    h1: ["Sistema para tu", "kiosco o almacén"],
+    bajada: "Lo que vendés, lo que hay que reponer, lo que fiaste y lo que hay en la caja.",
+    citable:
+      "El Sistema MBK sirve a kioscos, almacenes, despensas y dietéticas para vender con lector de códigos de barras, controlar el stock con avisos, anotar el fiado con el nombre de cada cliente y separar la caja por medio de pago. Se usa desde el celular y lo creó una economista de Bahía Blanca.",
+    problemas: [
+      {
+        modulo: "Cobros y clientes",
+        problema: "“El fiado está en un cuaderno y ya no sé quién me debe ni desde cuándo.”",
+        hace: "Anotás la venta a nombre del cliente y lo que falta queda en «Me deben». Cuando paga una parte, el saldo se actualiza.",
+        gana: "Un fiado que se cobra.",
+      },
+      {
+        modulo: "Productos",
+        vista: "Escáner",
+        problema: "“Atiendo con gente esperando y buscar cada precio me demora.”",
+        hace: "Escaneás el código con la cámara del celular o un lector USB y el producto se suma a la venta con su precio.",
+        gana: "Atender más rápido y sin errores.",
+      },
+      {
+        modulo: "Productos",
+        problema: "“Los proveedores aumentan todas las semanas y mis precios quedan viejos.”",
+        hace: "«Actualizar precios» los sube por porcentaje, con redondeo y vista previa. En cada producto ves el margen que te queda.",
+        gana: "No vender más barato de lo que te cuesta reponer.",
+      },
+      {
+        modulo: "Caja",
+        problema: "“Entre efectivo, transferencias y Mercado Pago, al cerrar nunca coincide.”",
+        hace: "Cada cobro va a su medio de pago. Al cerrar contás la caja, la comparás y la diferencia queda registrada.",
+        gana: "Cerrar el día con la caja clara.",
+      },
+    ],
+    diaTitulo: "Un día en el almacén",
+    dia: [
+      "Llega el proveedor: cargás la compra y el stock sube.",
+      "Durante el día escaneás, cobrás y el stock baja solo.",
+      "Un vecino se lleva algo fiado: queda anotado con su nombre.",
+      "A la noche contás la caja y mirás qué hay que reponer mañana.",
+    ],
+    usa: ["Ventas", "Códigos de barras y etiquetas", "Control de stock con avisos", "Clientes", "Caja por medio de pago", "Productos"],
+    faq: [
+      {
+        q: "¿Sirve para vender por peso?",
+        a: "Podés cargar cantidades con decimales, por ejemplo 0,35 si el precio del producto es por kilo. No se conecta con la balanza: el peso lo escribís vos.",
+      },
+      {
+        q: "¿Tengo que cargar todos los productos antes de empezar?",
+        a: "No. Podés empezar por los que más vendés e ir sumando, o subir tu propia lista de Excel con precio y categoría.",
+      },
+      {
+        q: "¿Imprime el ticket fiscal?",
+        a: "No. El sistema todavía no emite comprobantes fiscales: la factura electrónica de ARCA está en preparación.",
+      },
+    ],
+    guias: ["control-de-stock-para-emprendedores", "caja-y-ganancia-no-son-lo-mismo"],
+    parecidos: ["comercios", "ferreterias"],
+  },
+  {
+    slug: "ferreterias",
+    nombre: "Ferreterías",
+    tuNegocio: "tu ferretería",
+    tono: "green",
+    Icon: Hammer,
+    titulo: "Sistema de gestión para ferreterías, pinturerías y corralones",
+    descripcion:
+      "Stock de muchos productos con avisos, precios que se actualizan por porcentaje, venta por metro y cuentas de clientes para ferreterías y pinturerías.",
+    h1: ["Sistema para tu", "ferretería"],
+    bajada: "Miles de artículos, precios que cambian y clientes con cuenta, ordenados en un solo lugar.",
+    citable:
+      "El Sistema MBK sirve a ferreterías, pinturerías y casas de electricidad para controlar el stock de muchos productos con avisos, actualizar precios por porcentaje, vender por unidad o por metro, llevar lo que debe cada cliente y ver el resultado del mes. Lo creó una economista de Bahía Blanca.",
+    problemas: [
+      {
+        modulo: "Productos",
+        problema: "“Llega una lista nueva del proveedor y cambiar los precios me lleva días.”",
+        hace: "«Actualizar precios» los sube por porcentaje, con redondeo y una vista previa de cada uno. Si te equivocás, lo deshacés.",
+        gana: "Precios al día sin perder la semana.",
+      },
+      {
+        modulo: "Stock",
+        problema: "“Tengo tantos artículos que me entero del faltante cuando me lo piden.”",
+        hace: "Cada venta descuenta del stock y el sistema te avisa qué quedó corto. Los códigos de barras aceleran el conteo.",
+        gana: "Pedir justo lo que hace falta.",
+      },
+      {
+        modulo: "Cobros y clientes",
+        problema: "“Los gasistas y albañiles se llevan materiales y arreglan a fin de mes.”",
+        hace: "Cada retiro queda a nombre del cliente y ves el total en «Me deben». Podés cobrarlo en partes.",
+        gana: "Una cuenta clara con cada cliente.",
+      },
+      {
+        modulo: "Costos y gastos",
+        problema: "“Compro todas las semanas a distintos proveedores y pierdo la cuenta.”",
+        hace: "Cargás cada compra con su proveedor, su costo y su vencimiento, y el sistema te recuerda lo que hay que pagar.",
+        gana: "Llegar a cada vencimiento con la plata lista.",
+      },
+    ],
+    diaTitulo: "Un día en la ferretería",
+    dia: [
+      "Entra mercadería: la cargás con el lector y el stock sube.",
+      "Vendés 7,3 metros de cable y dos llaves: el stock se descuenta solo.",
+      "Un cliente de confianza se lleva materiales y queda anotado en su cuenta.",
+      "Al cierre mirás qué quedó por debajo del mínimo y armás el pedido.",
+    ],
+    usa: ["Productos", "Control de stock con avisos", "Códigos de barras y etiquetas", "Clientes", "Costos y gastos", "Caja por medio de pago"],
+    faq: [
+      {
+        q: "¿Puedo vender por metro o por kilo?",
+        a: "Sí. Las cantidades aceptan decimales, por ejemplo 7,3 metros, y el stock se descuenta por esa cantidad.",
+      },
+      {
+        q: "¿Puedo subir mi lista de productos desde Excel?",
+        a: "Sí. Podés cargar tu propio Excel con nombre, precio y categoría, y después completar el costo y el stock.",
+      },
+      {
+        q: "¿Las medidas se cargan como productos distintos?",
+        a: "Podés usar variantes: un mismo producto con sus medidas, cada una con su stock y, si hace falta, su precio.",
+      },
+    ],
+    guias: ["control-de-stock-para-emprendedores", "como-calcular-el-precio-de-un-producto"],
+    parecidos: ["comercios", "talleres-mecanicos"],
+  },
+  {
+    slug: "regalerias-y-librerias",
+    nombre: "Regalerías y librerías",
+    tuNegocio: "tu regalería o librería",
+    tono: "pink",
+    Icon: Gift,
+    titulo: "Sistema de gestión para regalerías, librerías y jugueterías",
+    descripcion:
+      "Combos con precio propio, etiquetas con código de barras, stock con avisos y margen de cada producto para regalerías, librerías, jugueterías y bazares.",
+    h1: ["Sistema para tu", "regalería o librería"],
+    bajada: "Combos, etiquetas, stock para las fechas fuertes y el margen de cada producto.",
+    citable:
+      "El Sistema MBK sirve a regalerías, librerías, jugueterías y bazares para armar combos que descuentan el stock de cada producto, imprimir etiquetas con código de barras, recibir avisos de reposición y ver qué margen deja cada artículo. Se usa desde el celular y lo creó una economista de Bahía Blanca.",
+    problemas: [
+      {
+        modulo: "Productos",
+        problema: "“Armo cajas de regalo y no sé si con el precio que puse gano algo.”",
+        hace: "Creás un combo con sus productos y su precio. El sistema suma el costo de cada uno y, al venderlo, descuenta el stock de todos.",
+        gana: "Regalos armados que dejan ganancia.",
+      },
+      {
+        modulo: "Stock",
+        problema: "“Para el Día de la Madre o la vuelta a clases siempre me falta algo.”",
+        hace: "Cada producto tiene su aviso de reposición, y podés bajar las ventas a Excel para ver qué salió en otra fecha.",
+        gana: "Llegar a las fechas fuertes con lo que se vende.",
+      },
+      {
+        modulo: "Stock",
+        vista: "Escáner",
+        problema: "“Tengo cientos de cosas chicas sin precio y todo el tiempo me preguntan cuánto sale.”",
+        hace: "Imprimís etiquetas con nombre, precio y código, en hojas A4 o en rollo, y vendés escaneando.",
+        gana: "Menos preguntas y una fila que avanza.",
+      },
+      {
+        modulo: "Caja",
+        problema: "“En diciembre vendo muchísimo y en enero no entiendo adónde fue la plata.”",
+        hace: "La caja separa cada medio de pago y el Dashboard muestra lo vendido, los gastos y el resultado de cada mes.",
+        gana: "Saber qué dejó la temporada.",
+      },
+    ],
+    diaTitulo: "Una semana de fecha fuerte",
+    dia: [
+      "El lunes revisás los avisos de stock y hacés el pedido.",
+      "Armás dos combos de regalo con su precio y ves cuánto te dejan.",
+      "El fin de semana vendés escaneando y cada combo descuenta sus productos.",
+      "El lunes siguiente comparás lo vendido con lo que gastaste.",
+    ],
+    usa: ["Ventas", "Productos", "Códigos de barras y etiquetas", "Control de stock con avisos", "Caja por medio de pago", "Descarga a Excel"],
+    faq: [
+      {
+        q: "¿Puedo armar un combo con productos que también vendo sueltos?",
+        a: "Sí. El combo tiene su propio precio y usa el mismo stock: al venderlo descuenta cada producto que lo forma.",
+      },
+      {
+        q: "¿Qué necesito para imprimir etiquetas?",
+        a: "Una impresora común con hojas A4 o una térmica de rollo. El sistema puede usar el código de fábrica o generar uno.",
+      },
+      {
+        q: "¿Sirve si también vendo por Instagram?",
+        a: "Sí. Cargás cada venta con su cliente y su medio de pago, sea del local o de las redes. No se conecta solo con Instagram: la venta la registrás vos.",
+      },
+    ],
+    guias: ["como-calcular-el-precio-de-un-producto", "control-de-stock-para-emprendedores"],
+    parecidos: ["comercios", "emprendimientos-artesanales"],
+  },
+  {
     slug: "servicios-y-oficios",
     nombre: "Servicios y oficios",
     tuNegocio: "tu trabajo",
@@ -477,6 +736,71 @@ export const RUBROS: Rubro[] = [
     ],
     guias: ["como-organizar-los-turnos-de-tu-negocio", "como-saber-si-tu-emprendimiento-gana-plata"],
     parecidos: ["estetica-y-belleza", "peluquerias-y-barberias"],
+  },
+  {
+    slug: "talleres-mecanicos",
+    nombre: "Talleres mecánicos",
+    tuNegocio: "tu taller",
+    tono: "blue",
+    Icon: Wrench,
+    titulo: "Sistema de gestión para talleres mecánicos y lubricentros",
+    descripcion:
+      "Órdenes de trabajo con seña y saldo, repuestos con stock, cobros pendientes y gastos para talleres mecánicos, gomerías y lubricentros. Desde el celular.",
+    h1: ["Sistema para tu", "taller mecánico"],
+    bajada: "Cada trabajo con su orden, sus repuestos, su seña y lo que falta cobrar.",
+    citable:
+      "El Sistema MBK sirve a talleres mecánicos, gomerías y lubricentros para cargar órdenes de trabajo con fecha de entrega, seña y saldo, controlar el stock de repuestos, ver qué falta cobrar y conocer el resultado del mes. No guarda la historia técnica de cada vehículo. Lo creó una economista de Bahía Blanca.",
+    problemas: [
+      {
+        modulo: "Ventas",
+        vista: "Órdenes",
+        problema: "“Tengo cuatro autos en el taller y los detalles de cada uno en la cabeza.”",
+        hace: "Cargás el trabajo como una orden, con su tipo, su fecha de entrega, el total, la seña y el saldo. La imprimís con tu logo o la mandás por WhatsApp.",
+        gana: "Que tu cliente y vos tengan lo mismo por escrito.",
+      },
+      {
+        modulo: "Stock",
+        problema: "“Voy a buscar un filtro y resulta que usé el último la semana pasada.”",
+        hace: "Cada repuesto que cargás en una venta baja del stock, y el sistema te avisa cuando queda poco.",
+        gana: "No frenar un trabajo por un repuesto.",
+      },
+      {
+        modulo: "Cobros y clientes",
+        problema: "“Entrego el auto, me pagan una parte y el resto queda en el aire.”",
+        hace: "El saldo queda a nombre del cliente en «Me deben». Podés cobrarlo en partes y recordárselo por WhatsApp.",
+        gana: "Cobrar el trabajo completo.",
+      },
+      {
+        modulo: "Costos y gastos",
+        problema: "“Facturo bien, pero entre repuestos, alquiler y herramientas no sé qué gano.”",
+        hace: "Registrás cada gasto y cada compra, y el Dashboard te muestra el resultado del mes.",
+        gana: "Saber si el precio de tu mano de obra alcanza.",
+      },
+    ],
+    diaTitulo: "Un día en el taller",
+    dia: [
+      "Llega un auto: cargás la orden con el trabajo, la fecha de entrega y la seña.",
+      "Sumás los repuestos que usaste y el stock baja solo.",
+      "Mirás las órdenes sin enviar, ordenadas por fecha, y sabés qué terminar primero.",
+      "Entregás el auto, registrás el cobro y, si queda algo, queda anotado.",
+    ],
+    usa: ["Órdenes de trabajo", "Cobros", "Control de stock con avisos", "Clientes", "Costos y gastos", "Caja por medio de pago"],
+    faq: [
+      {
+        q: "¿Lleva el historial de cada vehículo?",
+        a: "No tiene una ficha por vehículo ni por patente. Sí queda el historial de cada cliente, con sus trabajos y sus cobros, y en la orden podés escribir los datos del auto.",
+      },
+      {
+        q: "¿Puedo cobrar mano de obra y repuestos juntos?",
+        a: "Sí. En una misma venta podés sumar productos y conceptos manuales con su precio, y mostrar el total en la orden.",
+      },
+      {
+        q: "¿Emite presupuestos o facturas?",
+        a: "Todavía no: la factura electrónica de ARCA está en preparación. La orden de trabajo sí se imprime o se manda por WhatsApp, con el total, la seña y el saldo.",
+      },
+    ],
+    guias: ["como-saber-si-tu-emprendimiento-gana-plata", "control-de-stock-para-emprendedores"],
+    parecidos: ["servicios-y-oficios", "ferreterias"],
   },
   {
     slug: "veterinarias",

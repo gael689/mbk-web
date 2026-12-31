@@ -11,7 +11,7 @@ import { metaPagina } from "@/lib/meta";
 export const metadata = metaPagina({
   titulo: "Sistema de gestión para cada rubro de negocio",
   descripcion:
-    "El Sistema MBK para indumentaria, pastelerías, gastronomía, estética, peluquerías, comercios, servicios, veterinarias y emprendimientos artesanales. Elegí tu rubro.",
+    "El Sistema MBK para indumentaria, gastronomía, estética, gimnasios, comercios, kioscos, ferreterías, talleres, servicios y más. Elegí tu rubro.",
   ruta: "/rubros",
 });
 

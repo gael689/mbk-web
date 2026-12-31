@@ -15,9 +15,12 @@ export {
   ClipboardList,
   Clock,
   CreditCard,
+  Dumbbell,
   FileSpreadsheet,
   FileText,
+  Gift,
   GraduationCap,
+  Hammer,
   HandCoins,
   Heart,
   House,
@@ -38,6 +41,7 @@ export {
   Search,
   Settings,
   Shirt,
+  ShoppingBasket,
   ShoppingCart,
   Smartphone,
   Sparkles,
@@ -48,6 +52,7 @@ export {
   User,
   Users,
   Wallet,
+  Wrench,
   X,
 } from "lucide-react";
 export type { LucideIcon } from "lucide-react";

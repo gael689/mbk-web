@@ -8,7 +8,7 @@ import { CuantoQueda } from "@/components/CuantoQueda";
 import { FichaRubro } from "@/components/FichaRubro";
 import { Trama } from "@/components/Decoracion";
 import { MockCaja, MockCobros, MockCostos, MockResultado, MockStock, MockTurnos } from "@/components/mockups/Pantallas";
-import { PantallaEscaner, PantallaPorPagar } from "@/components/mockups/Pantallitas";
+import { PantallaEscaner, PantallaOrden, PantallaPorPagar } from "@/components/mockups/Pantallitas";
 import { EncabezadoSeccion } from "@/components/Piezas";
 import { PreguntasLista } from "@/components/PreguntasLista";
 import { CtaCierre } from "@/components/SubPagina";
@@ -34,6 +34,7 @@ const PANTALLAS: Record<string, (p: { className?: string }) => React.JSX.Element
   "Costos y gastos": PantallaPorPagar,
   Metas: MockResultado,
   Escáner: PantallaEscaner,
+  Órdenes: PantallaOrden,
 };
 
 export const dynamicParams = false;
@@ -107,7 +108,7 @@ export default async function RubroPagina({ params }: PageProps<"/rubros/[rubro]
             etiqueta="Lo que te pasa y lo que cambia"
             titulo={
               <>
-                Los problemas de {r.tuNegocio}, <span className="hl">uno por uno</span>
+                Algunos problemas de {r.tuNegocio}, <span className="hl">uno por uno</span>
               </>
             }
           />
@@ -131,7 +132,7 @@ export default async function RubroPagina({ params }: PageProps<"/rubros/[rubro]
                       </span>
                     </p>
                   </div>
-                  <div className="relative isolate grid min-h-[22rem] place-items-center overflow-clip p-6 sm:p-10 max-lg:order-first">
+                  <div className="relative isolate grid min-h-[22rem] items-end justify-items-center overflow-clip p-6 sm:p-10 max-lg:order-first">
                     <Image src={fotoRubro(r.slug, n)} alt={v.fotos[n - 1].alt} fill sizes="(min-width: 1024px) 36rem, 100vw" className="asoma -z-10 object-cover" style={{ objectPosition: v.fotos[n - 1].foco }} />
                     <div className="w-full max-w-[23rem]">
                       <Pantalla />

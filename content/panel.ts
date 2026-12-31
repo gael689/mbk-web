@@ -1,4 +1,4 @@
-import { CalendarDays, Heart, Lightbulb, Package, ShoppingCart, Sparkles, Store, Tag, Users, type LucideIcon } from "./iconos";
+import { CalendarDays, Dumbbell, Gift, Hammer, Heart, Lightbulb, Package, ShoppingBasket, ShoppingCart, Sparkles, Store, Tag, Users, Wrench, type LucideIcon } from "./iconos";
 import type { Tono } from "./modulos";
 
 /* El panel vivo de la portada y de cada página de rubro: tres ventas de un día cualquiera. Datos de ejemplo,
@@ -48,6 +48,14 @@ export const PANEL: RubroPanel[] = [
     ],
   },
   {
+    slug: "gimnasios-y-estudios", corto: "Gimnasio", enlace: "Cómo se usa en un gimnasio", Icon: Dumbbell, tono: "violet",
+    ventas: [
+      { que: "Cuota mensual", medio: "Transferencia", vendido: 38000, costo: 14500 },
+      { que: "Clase particular", medio: "Efectivo", vendido: 16000, costo: 6000 },
+      { que: "Botella deportiva", medio: "Mercado Pago", vendido: 14500, costo: 8200 },
+    ],
+  },
+  {
     slug: "comercios", corto: "Comercio", enlace: "Cómo se usa en un comercio", Icon: ShoppingCart, tono: "blue",
     ventas: [
       { que: "Termo de acero", medio: "Tarjeta", vendido: 52000, costo: 33400 },
@@ -56,11 +64,43 @@ export const PANEL: RubroPanel[] = [
     ],
   },
   {
+    slug: "kioscos-y-almacenes", corto: "Kiosco y almacén", enlace: "Cómo se usa en un kiosco o almacén", Icon: ShoppingBasket, tono: "orange",
+    ventas: [
+      { que: "Compra del día", medio: "Efectivo", vendido: 18700, costo: 12900 },
+      { que: "Fiambre y pan", medio: "Mercado Pago", vendido: 14200, costo: 9100 },
+      { que: "Bebidas x 6", medio: "Tarjeta", vendido: 16800, costo: 11700 },
+    ],
+  },
+  {
+    slug: "ferreterias", corto: "Ferretería", enlace: "Cómo se usa en una ferretería", Icon: Hammer, tono: "green",
+    ventas: [
+      { que: "Taladro percutor", medio: "Tarjeta", vendido: 96000, costo: 68500 },
+      { que: "Pintura x 10 litros", medio: "Transferencia", vendido: 54000, costo: 37800 },
+      { que: "Cable x 10 metros", medio: "Efectivo", vendido: 13500, costo: 8400 },
+    ],
+  },
+  {
+    slug: "regalerias-y-librerias", corto: "Regalería y librería", enlace: "Cómo se usa en una regalería o librería", Icon: Gift, tono: "pink",
+    ventas: [
+      { que: "Caja de regalo", medio: "Tarjeta", vendido: 42000, costo: 24300 },
+      { que: "Agenda y lapicera", medio: "Mercado Pago", vendido: 23500, costo: 13200 },
+      { que: "Taza ilustrada", medio: "Efectivo", vendido: 12800, costo: 6100 },
+    ],
+  },
+  {
     slug: "servicios-y-oficios", corto: "Servicios y oficios", enlace: "Cómo se usa en servicios y oficios", Icon: Users, tono: "orange",
     ventas: [
       { que: "Instalación eléctrica", medio: "Transferencia", vendido: 85000, costo: 31000 },
       { que: "Visita técnica", medio: "Efectivo", vendido: 22000, costo: 5200 },
       { que: "Cambio de tablero", medio: "Mercado Pago", vendido: 64000, costo: 29500 },
+    ],
+  },
+  {
+    slug: "talleres-mecanicos", corto: "Taller mecánico", enlace: "Cómo se usa en un taller", Icon: Wrench, tono: "blue",
+    ventas: [
+      { que: "Cambio de aceite", medio: "Mercado Pago", vendido: 68000, costo: 39500 },
+      { que: "Frenos delanteros", medio: "Transferencia", vendido: 142000, costo: 83000 },
+      { que: "Alineación", medio: "Efectivo", vendido: 36000, costo: 9500 },
     ],
   },
   {

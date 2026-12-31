@@ -87,5 +87,50 @@ export const VISUAL: Record<string, VisualRubro> = {
       { id: 6692607, alt: "Una ceramista en su taller, junto a sus piezas", foco: "30% 50%" },
     ],
   },
+  "gimnasios-y-estudios": {
+    gancho: "Que cada cuota se cobre y que a fin de mes quede algo.",
+    remate: "Vos entrenás a tu gente. El sistema pone en forma tus números.",
+    fotos: [
+      { id: 1954524, alt: "Una persona corre en la cinta de un gimnasio luminoso", foco: "75% 50%" },
+      { id: 34669284, alt: "Un entrenador acompaña un ejercicio con mancuernas", foco: "50% 40%" },
+      { id: 1552242, alt: "Dos personas entrenan con sogas en un gimnasio", foco: "50% 40%" },
+    ],
+  },
+  "talleres-mecanicos": {
+    gancho: "Cada auto con su orden. Cada trabajo, cobrado entero.",
+    remate: "Vos ponés a punto los autos. El sistema, tus cuentas.",
+    fotos: [
+      { id: 8986029, alt: "Un mecánico trabaja con un motor en un taller amplio", foco: "92% 50%" },
+      { id: 8986069, alt: "Un mecánico revisa una rueda desde abajo del auto", foco: "50% 60%" },
+      { id: 4116231, alt: "Dos personas trabajan en autos dentro de un taller", foco: "50% 45%" },
+    ],
+  },
+  "kioscos-y-almacenes": {
+    gancho: "Vendé rápido, fiá anotado y cerrá la caja sin sorpresas.",
+    remate: "El barrio te conoce de memoria. Tus números, mejor anotados.",
+    fotos: [
+      { id: 8475205, alt: "Dos personas conversan en un almacén con las estanterías llenas", foco: "30% 50%" },
+      { id: 18123381, alt: "Estantes con mercadería en un almacén de barrio", foco: "50% 45%" },
+      { id: 8475175, alt: "Una persona con delantal sonríe en la puerta de su local", foco: "35% 30%" },
+    ],
+  },
+  ferreterias: {
+    gancho: "Miles de artículos. Un solo lugar para el precio y el stock.",
+    remate: "Tenés la pieza justa para todos. Esta es la tuya.",
+    fotos: [
+      { id: 19756443, alt: "Un comerciante ordena herramientas en su ferretería", foco: "70% 50%" },
+      { id: 11373354, alt: "Estantes de un taller con pinturas y herramientas", foco: "50% 40%" },
+      { id: 29151932, alt: "Entrada de una ferretería antigua con materiales a la vista", foco: "45% 45%" },
+    ],
+  },
+  "regalerias-y-librerias": {
+    gancho: "Cada regalo con su precio justo y su lugar en el estante.",
+    remate: "Vos envolvés el regalo. El sistema te muestra lo que deja.",
+    fotos: [
+      { id: 7223502, alt: "Una persona arma una caja para un cliente en el mostrador", foco: "65% 50%" },
+      { id: 4464823, alt: "Cuadernos envueltos en papel dentro de una caja", foco: "50% 50%" },
+      { id: 6309756, alt: "Interior de una regalería con estantes llenos", foco: "50% 50%" },
+    ],
+  },
 };
 export const fotoRubro = (slug: string, n: 1 | 2 | 3) => `/rubros/${slug}-${n}.webp`;

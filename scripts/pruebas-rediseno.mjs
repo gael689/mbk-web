@@ -67,7 +67,7 @@ console.log("Panel vivo y pantallitas");
   const t = await abrir("/");
   const rubro = t.page.locator("[aria-controls=rubros-ejemplo]");
   await rubro.click();
-  ok("el desplegable trae los nueve rubros", (await t.page.locator("#rubros-ejemplo button").count()) === 9 && !(await t.page.locator("#rubros-ejemplo").innerText()).includes("Tortas"));
+  ok("el desplegable trae los catorce rubros", (await t.page.locator("#rubros-ejemplo button").count()) === 14 && !(await t.page.locator("#rubros-ejemplo").innerText()).includes("Tortas"));
   await t.page.keyboard.press("Escape");
   ok("Escape lo cierra", !(await t.page.locator("#rubros-ejemplo").isVisible()));
   await rubro.click(); await t.page.locator("#rubros-ejemplo").getByRole("button", { name: "Pastelería" }).click();
@@ -85,7 +85,7 @@ console.log("Panel vivo y pantallitas");
 }
 console.log("Desborde, consola y accesibilidad");
 // RUTAS=/a,/b prueba solo esas páginas (para correr varias tandas a la vez).
-const RUTAS = process.env.RUTAS?.split(",") ?? ["/", "/planes", "/sistema", "/consultoria", "/rubros/pastelerias", "/preguntas", "/herramientas", "/bahia-blanca", "/rubros", ...["indumentaria-y-lenceria", "gastronomia", "estetica-y-belleza", "peluquerias-y-barberias", "comercios", "servicios-y-oficios", "veterinarias", "emprendimientos-artesanales"].map((s) => "/rubros/" + s)];
+const RUTAS = process.env.RUTAS?.split(",") ?? ["/", "/planes", "/sistema", "/consultoria", "/rubros/pastelerias", "/preguntas", "/herramientas", "/bahia-blanca", "/rubros", ...["indumentaria-y-lenceria", "gastronomia", "estetica-y-belleza", "peluquerias-y-barberias", "comercios", "servicios-y-oficios", "veterinarias", "emprendimientos-artesanales", "gimnasios-y-estudios", "talleres-mecanicos", "kioscos-y-almacenes", "ferreterias", "regalerias-y-librerias"].map((s) => "/rubros/" + s)];
 for (const ruta of RUTAS) for (const ancho of [360, 390, 768, 1366]) {
   const t = await abrir(ruta, ancho);
   const alto = await t.page.evaluate(() => document.documentElement.scrollHeight);
