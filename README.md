@@ -13,6 +13,15 @@ La **v1 (landing larga, una sola página)** está **archivada**: rama `archivo/v
 
 ### Estructura
 
+> **Rediseño (31/12/2026, rama `rediseno-ene2027`, para revisar).** Los textos que ya estaban se mantienen; cambia cómo se muestran.
+> - **Portada**: `PanelVivo` (tres ventas de ejemplo por rubro, `content/panel.ts`: entra la venta y sube lo que te queda; cada rubro lleva a su página), los problemas en filas (`Beneficios`), lo que incluye en una sola ficha (`Incluye`), las pantallitas en una fila que se desliza en el celular (`LoNuevo`, `data-fila`), la sección nueva `Acompanamos` (Belén, soporte, integraciones a pedido) y `EntradaGuia`, la primera pregunta de la guía de planes.
+> - **`/planes`**: `GuiaPlanes`, tres preguntas que terminan en un plan con su precio y un botón. Preguntas y reglas en `content/planes.ts` (`GUIA`, `planPara`). No guarda ni manda nada.
+> - **Precio de Sistema + Belén**: `PRECIO_CON_BELEN_ARS` en `content/planes.ts`. En `null` dice "Te lo cotizamos"; al poner el número cambia solo en la portada, `/planes`, la guía, `/preguntas` y `llms.txt`.
+> - **Integraciones**: hoy no hay ninguna hecha. Sin logos ni nombres hasta que haya una funcionando.
+> - **Avatar de Belén** (`components/Avatar.tsx`): copia del de la rama `asistente`; baja sus capas recién cuando está por verse.
+> - `node scripts/pruebas-rediseno.mjs` prueba la guía, el teclado, el desborde y la accesibilidad.
+
+
 - **Home (`/`)**: hero con CTA → "Lo que te pasa hoy y lo que cambia" (6 tarjetas problema → lo que ganás, cada una lleva a `/sistema#...`) → "Empezá por donde estés" (tres puertas: Planillas, Sistema, Consultoría) → Belén en resumen → CTA final con formulario.
 - **`/sistema`**: los 7 bloques problema → solución → ganancia con mockups, para quién es, dos formas de usarlo, tutoriales, cómo empezar, Instagram.
 - **`/herramientas`** (21/11/2026): seis calculadoras gratis (precio de venta, punto de equilibrio, cuánto te queda, costo de un producto, valor de la hora, margen y markup), juntas en el índice y cada una con su URL (`/herramientas/<slug>`). Cada una cierra con lo que hace el sistema y "Probá gratis 14 días". Lo que la persona escribe no sale del navegador.

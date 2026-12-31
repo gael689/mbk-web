@@ -4,7 +4,9 @@ import { ArrowRight, BarChart3, Lightbulb } from "@/content/iconos";
 import { BELEN_PHOTO } from "@/content/site";
 import { TONO } from "@/content/modulos";
 import { AcompanamientoInfo } from "./AcompanamientoInfo";
+import { PLANES } from "@/content/planes";
 import { BotonPrueba } from "./BotonPrueba";
+import { EntradaGuia } from "./EntradaGuia";
 import { EncabezadoSeccion, OrbIcono } from "./Piezas";
 
 /* Cómo se ofrece MBK en la home, para entenderse de un vistazo y con poco texto: el Sistema MBK es
@@ -38,6 +40,16 @@ function MiniPlanilla() {
   );
 }
 
+/** El precio, del mismo lugar que /planes (content/planes.ts). */
+function Precio({ plan }: { plan: string }) {
+  const p = PLANES.find((x) => x.id === plan)?.precio;
+  return p ? (
+    <>
+      <span className="text-[1.6rem] font-extrabold tracking-tight">{p.valor}</span> <span className="font-semibold text-muted">{p.detalle}</span>
+    </>
+  ) : null;
+}
+
 export function Escalera() {
   return (
     <section id="empezar" className="section" aria-labelledby="t-escalera">
@@ -61,7 +73,10 @@ export function Escalera() {
             </div>
             <h3 className="mt-5 text-[1.6rem] font-extrabold leading-tight tracking-tight">Solo el sistema</h3>
             <p className="mt-1 text-[1.1rem] font-semibold">Lo usás vos, a tu ritmo.</p>
-            <p className="mb-auto mt-3 text-muted">Con tutoriales en video, desde el celular o la computadora.</p>
+            <p className="mt-3 text-muted">Con tutoriales en video, desde el celular o la computadora.</p>
+            <p className="mb-auto mt-4">
+              <Precio plan="sistema" />
+            </p>
             <BotonPrueba clase="btn btn-pink mt-6 self-center" />
           </div>
 
@@ -80,10 +95,15 @@ export function Escalera() {
             </div>
             <h3 className="mt-5 text-[1.6rem] font-extrabold leading-tight tracking-tight">Sistema + acompañamiento</h3>
             <p className="mt-1 text-[1.1rem] font-semibold">Belén y su equipo, a tu lado.</p>
-            <p className="mb-auto mt-3 text-muted">Todo lo del sistema, y ayuda para decidir.</p>
+            <p className="mt-3 text-muted">Todo lo del sistema, y ayuda para decidir.</p>
+            <p className="mb-auto mt-4">
+              <Precio plan="acompanamiento" />
+            </p>
             <AcompanamientoInfo />
           </div>
         </div>
+
+        <EntradaGuia />
 
         <p data-reveal className="mx-auto mb-4 mt-12 max-w-4xl text-center text-[1.05rem] font-bold">
           ¿No buscás el sistema todavía?

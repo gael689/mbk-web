@@ -163,19 +163,26 @@ html.ancla main > section:not(#inicio) {
     color: var(--color-pink);
   }
 
-  /* Píldora de etiqueta (la rosa de arriba del titular). */
+  /* Etiqueta de sección: las cuatro barras del logo y el nombre, sin caja. */
   .tag {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 2.25rem;
-    padding: 0.35rem 1.1rem;
-    border-radius: 999px;
-    background: var(--color-pink-strong);
-    color: #fff;
+    gap: 0.6rem;
     font-weight: 700;
     font-size: 1.05rem;
     letter-spacing: -0.01em;
+  }
+  .tag::before {
+    content: "";
+    width: 1.35rem;
+    height: 1.1rem;
+    flex: none;
+    background:
+      linear-gradient(var(--color-green), var(--color-green)) 0 100% / 18% 46%,
+      linear-gradient(var(--color-orange), var(--color-orange)) 27.3% 100% / 18% 74%,
+      linear-gradient(var(--color-pink), var(--color-pink)) 54.6% 100% / 18% 58%,
+      linear-gradient(#3a93dc, #3a93dc) 81.9% 100% / 18% 100%;
+    background-repeat: no-repeat;
   }
   .chip {
     display: inline-flex;
@@ -287,12 +294,6 @@ html.ancla main > section:not(#inicio) {
 }
 
 /* Efectos suaves (solo CSS, sin librerías). */
-.blob {
-  position: absolute;
-  border-radius: 999px;
-  pointer-events: none;
-  animation: drift 22s ease-in-out infinite alternate;
-}
 .bar-grow {
   transform-origin: bottom;
   animation: grow 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -308,14 +309,6 @@ html.ancla main > section:not(#inicio) {
   box-shadow: 0 22px 40px -22px var(--glow, rgb(60 30 10 / 0.35));
 }
 
-@keyframes drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(3%, 5%, 0) scale(1.08);
-  }
-}
 @keyframes grow {
   from {
     transform: scaleY(0);
@@ -454,6 +447,74 @@ main > :first-child::before {
 .grilla-puntos {
   background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.2px);
   background-size: 22px 22px;
+}
+
+.sin-barra {
+  scrollbar-width: none;
+}
+
+/* La misma trama, en claro, para los encabezados. */
+.trama {
+  background-image: radial-gradient(rgb(10 10 10 / 0.13) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 92%);
+}
+
+/* ── Panel vivo de la portada ──────────────────────────────────────────────
+ * Un ciclo de 10 s: entra la primera venta, la segunda y la tercera, y con cada una suben los números y
+ * la barra. Arranca con la primera ya adentro y se queda quieto en el total la mitad del tiempo. */
+.pv-sube { animation: pv-sube 10s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
+.pv-barra { animation: pv-barra 10s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
+.pv-fila-2 { animation: pv-fila-2 10s ease-out infinite; }
+.pv-fila-3 { animation: pv-fila-3 10s ease-out infinite; }
+@keyframes pv-sube {
+  0%, 16% { transform: translateY(0); }
+  22%, 38% { transform: translateY(-33.333%); }
+  44%, 97% { transform: translateY(-66.667%); }
+  100% { transform: translateY(0); }
+}
+@keyframes pv-barra {
+  0%, 16% { transform: scaleX(var(--a)); }
+  22%, 38% { transform: scaleX(var(--b)); }
+  44%, 97% { transform: scaleX(1); }
+  100% { transform: scaleX(var(--a)); }
+}
+@keyframes pv-fila-2 {
+  0%, 13% { opacity: 0; transform: translateY(8px); }
+  18%, 96% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes pv-fila-3 {
+  0%, 35% { opacity: 0; transform: translateY(8px); }
+  40%, 96% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+/* ── Cómo te acompañamos ─────────────────────────────────────────────────── */
+.ac-pregunta { animation: ac-pregunta 9s ease-out infinite; }
+.ac-escribe { animation: ac-escribe 9s ease infinite; }
+.ac-respuesta { animation: ac-respuesta 9s ease-out infinite; }
+.ac-pulso { animation: ac-pulso 3s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+@keyframes ac-pregunta {
+  0% { opacity: 0; transform: translateY(8px); }
+  4%, 97% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@keyframes ac-escribe {
+  0%, 12% { opacity: 0; }
+  15%, 28% { opacity: 1; }
+  31%, 100% { opacity: 0; }
+}
+@keyframes ac-respuesta {
+  0%, 30% { opacity: 0; transform: translateY(8px); }
+  35%, 97% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@keyframes ac-pulso {
+  0% { left: 0; opacity: 0; }
+  12%, 82% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
 }
 
 /* Los tildes saltan cuando su tarjeta aparece en pantalla (solo las que estaban fuera al cargar). */

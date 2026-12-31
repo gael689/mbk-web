@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BotonPrueba } from "./BotonPrueba";
-import { Manchas } from "./Decoracion";
+import { Trama } from "./Decoracion";
 import { EscenaSistema } from "./EscenaSistema";
 import { MODULOS_HERO } from "@/content/modulos";
 import { Metricas } from "./Metricas";
@@ -9,9 +9,9 @@ import { FilaModulos } from "./Piezas";
 export function Hero() {
   return (
     <section id="inicio" className="relative isolate overflow-hidden pb-12 pt-8 md:pb-16 md:pt-14">
-      <Manchas />
+      <Trama />
       {/* En el celular primero se ve el sistema y el botón; el párrafo queda abajo. En escritorio, en dos columnas. */}
-      <div className="wrap grid items-center lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <div className="wrap grid items-center lg:grid-cols-[1.04fr_0.96fr] lg:gap-8">
         <div className="contents lg:block">
           <span className="tag rise order-1 justify-self-start">Sistema MBK</span>
           <h1 className="display h1 rise order-1 mt-5" style={{ ["--d" as string]: "0.08s" }}>
@@ -35,15 +35,13 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="rise order-4 mt-6 lg:mt-0" style={{ ["--d" as string]: "0.2s" }}>
-          <div className="lg:w-[120%]">
-            <EscenaSistema />
-          </div>
+        <div className="rise order-4 mt-7 lg:mt-0" style={{ ["--d" as string]: "0.2s" }}>
+          <EscenaSistema />
         </div>
       </div>
 
       <div className="wrap mt-10 md:mt-14">
-        <FilaModulos size={64} modulos={MODULOS_HERO} className="mx-auto max-w-[58rem]" />
+        <FilaModulos size={52} modulos={MODULOS_HERO} />
       </div>
 
       <div className="wrap mt-10 md:mt-12">

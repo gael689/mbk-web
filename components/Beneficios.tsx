@@ -4,16 +4,8 @@ import { TONO } from "@/content/modulos";
 import { SOLUCIONES } from "@/content/soluciones";
 import { EncabezadoSeccion, OrbIcono } from "./Piezas";
 
-/* Cada tarjeta es "lo que te pasa hoy" -> "lo que ganás". El detalle de cómo lo
- * resuelve el sistema está en /sistema (se abre solo si la persona lo pide). */
-const GLOW: Record<string, string> = {
-  blue: "rgb(27 115 185 / 0.45)",
-  pink: "rgb(228 46 154 / 0.4)",
-  orange: "rgb(241 88 37 / 0.4)",
-  green: "rgb(3 145 69 / 0.4)",
-  violet: "rgb(124 77 255 / 0.4)",
-};
-
+/* Una fila por problema, como un registro del sistema: "lo que te pasa hoy" -> "lo que ganás". El detalle
+ * de cómo lo resuelve el sistema está en /sistema (se abre solo si la persona lo pide). */
 export function Beneficios() {
   const items = SOLUCIONES.slice(0, 6);
   return (
@@ -29,21 +21,21 @@ export function Beneficios() {
           }
           bajada="Son las frases que escuchamos en cada negocio que asesoramos."
         />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((s, i) => {
+        <ul className="border-b border-line">
+          {items.map((s) => {
             const t = TONO[s.tono];
             return (
-              <li key={s.id} data-reveal style={{ transitionDelay: `${(i % 3) * 70}ms` }}>
+              <li key={s.id} data-reveal className="border-t border-line">
                 <Link
                   href={`/sistema#${s.id}`}
-                  style={{ ["--glow" as string]: GLOW[s.tono] }}
-                  className={`tono-card group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border ${t.border} bg-white p-6 pt-7 shadow-[var(--shadow-soft)]`}
+                  className="group -mx-3 grid grid-cols-[auto_1fr] items-center gap-x-4 rounded-2xl px-3 py-5 transition-colors hover:bg-cream md:grid-cols-[auto_1fr_1.25fr_auto] md:gap-x-7 md:py-6"
                 >
-                  <span className={`absolute inset-x-0 top-0 h-1.5 ${t.solid}`} aria-hidden="true" />
-                  <OrbIcono Icon={s.Icon} tono={s.tono} size={48} />
-                  <p className="mt-4 italic text-muted">{s.problema}</p>
-                  <p className="mt-3 text-[1.2rem] font-extrabold leading-snug tracking-tight">{s.gana}</p>
-                  <span className={`mt-auto inline-flex items-center gap-1.5 pt-4 font-bold ${t.text}`}>
+                  <span className="row-span-3 self-start md:row-span-1 md:self-center">
+                    <OrbIcono Icon={s.Icon} tono={s.tono} size={44} />
+                  </span>
+                  <p className="leading-snug text-muted md:text-[1.1rem]">{s.problema}</p>
+                  <p className="mt-1.5 text-[1.18rem] font-extrabold leading-snug tracking-tight md:mt-0 md:text-[1.3rem]">{s.gana}</p>
+                  <span className={`mt-2 inline-flex items-center gap-1.5 whitespace-nowrap font-bold md:mt-0 ${t.text}`}>
                     Ver cómo
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
@@ -52,7 +44,7 @@ export function Beneficios() {
             );
           })}
         </ul>
-        <div className="mt-10 text-center" data-reveal>
+        <div className="mt-10" data-reveal>
           <Link href="/sistema" className="btn btn-line">
             Ver todo lo que hace el sistema
             <ArrowRight className="h-5 w-5" aria-hidden="true" />

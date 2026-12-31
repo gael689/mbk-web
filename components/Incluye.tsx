@@ -2,7 +2,7 @@ import { TILDES } from "@/content/funciones";
 import { NOVEDADES } from "@/content/modulos";
 import { EncabezadoSeccion, ListaTildes, OrbIcono, TagProximamente } from "./Piezas";
 
-/* Todo lo que incluye el sistema, en tildes. Los tildes saltan cuando la tarjeta aparece en pantalla. */
+/* Todo lo que incluye el sistema, en tildes: una sola ficha con sus casilleros. Los tildes saltan cuando la tarjeta aparece en pantalla. */
 export function Incluye({ fondo = "bg-cream" }: { fondo?: string }) {
   return (
     <section id="incluye" className={`section ${fondo}`} aria-labelledby="t-incluye">
@@ -15,14 +15,14 @@ export function Incluye({ fondo = "bg-cream" }: { fondo?: string }) {
             </>
           }
         />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="card grid overflow-hidden sm:grid-cols-2 lg:grid-cols-3">
           {TILDES.map((g) => (
-            <li key={g.id} data-reveal className="card tono-card p-6">
+            <li key={g.id} data-reveal className="-mb-px -mr-px border-b border-r border-line p-5 sm:p-7">
               <div className="flex items-center gap-3">
                 <OrbIcono Icon={g.Icon} tono={g.tono} size={42} />
                 <h3 className="text-[1.2rem] font-extrabold leading-tight tracking-tight">{g.titulo}</h3>
               </div>
-              <ListaTildes items={g.items} className="mt-5" />
+              <ListaTildes items={g.items} className="mt-4 grid gap-x-3 hyphens-auto max-sm:grid-cols-[1.2fr_1fr] max-sm:[&_li]:text-[0.94rem] sm:block" />
             </li>
           ))}
         </ul>

@@ -1,5 +1,6 @@
 import { CtaCierre, SubHero } from "@/components/SubPagina";
 import { JsonLdMigas, JsonLdPreguntas } from "@/components/JsonLd";
+import { GuiaPlanes } from "@/components/GuiaPlanes";
 import { PreguntasPlanes, TarjetasPlanes } from "@/components/Planes";
 import { PREGUNTAS_PLANES } from "@/content/planes";
 import { metaPagina } from "@/lib/meta";
@@ -24,6 +25,7 @@ export default function PlanesPagina() {
         }
         bajada="Solo el sistema, o el sistema con nuestro equipo. Probalo 14 días gratis, sin tarjeta."
       />
+      <GuiaPlanes />
       <TarjetasPlanes />
       <PreguntasPlanes />
       <CtaCierre titulo="¿Querés probarlo antes de elegir?" texto="Usalo 14 días gratis, sin tarjeta. Si preferís, escribinos y te lo mostramos con tu rubro." />

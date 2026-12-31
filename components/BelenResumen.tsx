@@ -32,7 +32,7 @@ export function BelenResumen() {
           )}
         </div>
         <div data-reveal="der">
-          <span className="tag !bg-green-strong">Pensado desde la experiencia</span>
+          <span className="tag">Pensado desde la experiencia</span>
           <h2 id="t-belen-resumen" className="h2 mt-4">
             Lo pensó <span className="text-green-strong">una economista</span> que trabaja con emprendedores
           </h2>

@@ -4,16 +4,8 @@ import { ArrowRight } from "@/content/iconos";
 import { TONO, type Tono } from "@/content/modulos";
 import { whatsappUrl } from "@/content/site";
 import { BotonPrueba } from "./BotonPrueba";
-import { BarrasLogo, Manchas } from "./Decoracion";
+import { BarrasLogo, Trama } from "./Decoracion";
 import { IconWhatsApp } from "./Marcas";
-
-const TAG: Record<Tono, string> = {
-  pink: "!bg-pink-strong",
-  blue: "!bg-blue-strong",
-  orange: "!bg-orange-strong",
-  green: "!bg-green-strong",
-  violet: "!bg-violet-strong",
-};
 
 /* Encabezado de las páginas internas: una etiqueta, el único h1 y una bajada. */
 export function SubHero({
@@ -32,7 +24,7 @@ export function SubHero({
   const t = TONO[tono];
   return (
     <section className="relative isolate overflow-hidden pb-10 pt-8 md:pb-14 md:pt-14" aria-labelledby="t-pagina">
-      <Manchas className="opacity-80" />
+      <Trama />
       <div className="wrap">
         <Link href={volver.href} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-muted hover:text-ink">
           <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" />
@@ -40,7 +32,7 @@ export function SubHero({
         </Link>
         <div className="mt-4 flex items-start justify-between gap-6">
           <div className="max-w-3xl">
-            <span className={`tag ${TAG[tono]}`}>{etiqueta}</span>
+            <span className="tag">{etiqueta}</span>
             <h1 id="t-pagina" className="display mt-5 text-[clamp(2.1rem,6.5vw,3.9rem)]">
               {titulo}
             </h1>
@@ -69,8 +61,7 @@ export function CtaCierre({
   conPrueba?: boolean;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-blue-strong py-14 text-white md:py-20" aria-label="Llamado a la acción">
-      <span className="blob -right-20 -top-24 -z-10 h-80 w-80" style={{ background: "radial-gradient(circle, rgb(255 255 255 / 0.14), transparent 65%)" }} aria-hidden="true" />
+    <section className="relative isolate overflow-hidden grilla-puntos bg-blue-strong py-14 text-white md:py-20" aria-label="Llamado a la acción">
       <div className="wrap flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
           <p className="h3">{titulo}</p>

@@ -13,7 +13,7 @@ const TARJETAS: { id: string; t: string; pantalla: ReactNode }[] = [
   { id: "buscador", t: "Encontrá todo al toque", pantalla: <PantallaBuscador /> },
 ];
 
-/* Lo nuevo de la versión actual: banda oscura con pantallitas animadas y una sola acción. */
+/* Lo nuevo de la versión actual (en el celular, una fila que se desliza): banda oscura con pantallitas animadas y una sola acción. */
 export function LoNuevo() {
   return (
     <section id="lo-nuevo" className="on-dark grilla-puntos relative isolate overflow-hidden bg-ink py-16 text-white md:py-24" aria-labelledby="t-nuevo">
@@ -25,9 +25,14 @@ export function LoNuevo() {
           </h2>
         </header>
 
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul
+          data-fila
+          tabIndex={0}
+          aria-label="Lo que hace el sistema ahora"
+          className="sin-barra relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3"
+        >
           {TARJETAS.map((c) => (
-            <li key={c.id} id={c.id} data-reveal className="flex flex-col rounded-[1.75rem] border border-white/15 bg-white/[0.06] p-4 transition-colors hover:border-white/35">
+            <li key={c.id} id={c.id} className="flex w-[80%] shrink-0 snap-start flex-col sm:w-auto rounded-[1.75rem] border border-white/15 bg-white/[0.06] p-4 transition-colors hover:border-white/35">
               <div className="flex flex-1 flex-col justify-center">{c.pantalla}</div>
               <p className="mt-4 px-1 text-[1.15rem] font-extrabold leading-snug tracking-tight">{c.t}</p>
             </li>

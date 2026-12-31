@@ -3,6 +3,9 @@
  * Reglas: el único precio es el del plan Sistema ("desde $26.000 por mes", pedido de Gael
  * el 14/12/2026), sin números ni casos inventados, y lo que todavía no
  * salió no se promete. Factura electrónica todavía no está disponible. */
+import { PRECIO_ACOMPANAMIENTO, PRECIO_DESDE } from "./planes";
+import { TRIAL_DAYS } from "./site";
+
 export const FAQ = [
   {
     q: "¿Qué es el Sistema MBK?",
@@ -46,7 +49,7 @@ export const FAQ = [
   },
   {
     q: "¿Cuánto sale?",
-    a: "Solo el sistema, desde $26.000 por mes. Con el acompañamiento de nuestro equipo, el precio se arma según tu negocio: escribinos por WhatsApp o dejá tus datos en el formulario. Antes de pagar, podés probarlo 14 días gratis, sin tarjeta, o pedir una demo.",
+    a: `Solo el sistema, desde ${PRECIO_DESDE} por mes. Con el acompañamiento de nuestro equipo, ${PRECIO_ACOMPANAMIENTO}: escribinos por WhatsApp o dejá tus datos en el formulario. Antes de pagar, podés probarlo ${TRIAL_DAYS} días gratis, sin tarjeta, o pedir una demo.`,
   },
   {
     q: "¿Tengo que contratar la consultoría?",

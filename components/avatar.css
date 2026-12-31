@@ -1,0 +1,51 @@
+/* Avatar por capas (scripts/avatar_capas.py). Lienzo de 480 × 480: las medidas en % salen de ahí.
+   Solo se animan transform y opacity, y todo gesto termina solo: nada queda moviéndose para siempre. */
+.av { --av-sale: cubic-bezier(.23,1,.32,1); --av-sube: cubic-bezier(.32,.72,0,1); position: relative; display: block; flex-shrink: 0; overflow: hidden; }
+.av img { display: block; max-width: none; }
+.av-foto, .av-todo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.av-todo { transform-origin: 50% 100%; }
+.av-cuerpo { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Cara: recortes de una sola hoja de 640 × 132. --i elige la variante. */
+.av-p { position: absolute; background-repeat: no-repeat; clip-path: inset(2% .8%); }
+.av-ojos  { left: 33.3333%; top: 30.8333%; width: 33.3333%; height: 9.1667%;  background-size: 400% 300%;       background-position: calc(var(--i) * 33.3333%) 0; }
+.av-cejas { left: 35%;      top: 22.5%;    width: 26.6667%; height: 6.6667%;  background-size: 500% 412.5%;     background-position: calc(var(--i) * 25%) 44%; }
+.av-boca  { left: 41.6667%; top: 44.1667%; width: 16.6667%; height: 11.6667%; background-size: 800% 235.7143%;  background-position: calc(var(--i) * 14.2857%) 100%; }
+
+/* Brazos: suben desde abajo, detrás del cuerpo, y se van por donde vinieron. */
+.av-brazo { position: absolute; top: 37.5%; width: 27.0833%; height: 56.25%; visibility: hidden; transform: translateY(118%); transition: transform 200ms var(--av-sale), visibility 200ms; }
+.av-brazo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.av-izq { left: 0; } .av-der { left: 72.9167%; }
+.av[data-mood='saluda'] .av-izq, .av[data-mood='senala'] .av-der { visibility: visible; transform: none; transition: transform 420ms var(--av-sube), visibility 0s; }
+@starting-style { .av[data-mood='saluda'] .av-izq, .av[data-mood='senala'] .av-der { transform: translateY(118%); } }
+.av-gira { position: absolute; inset: 0; }
+.av-izq .av-gira { transform-origin: 70% 85%; } .av-izq .av-mano { transform-origin: 42% 38%; }
+.av-der .av-gira { transform-origin: 20% 85%; } .av-der .av-mano { transform-origin: 60% 36%; }
+
+.av[data-mood='saluda'] .av-gira { animation: av-brazo 1.9s ease-in-out .3s 1; }
+.av[data-mood='saluda'] .av-mano { animation: av-mano 1.9s ease-in-out .3s 1; }
+.av[data-mood='senala'] .av-der .av-gira { animation: av-indica .9s ease-in-out .4s 1; }
+.av[data-mood='rie'] .av-todo { animation: av-rie .72s var(--av-sale) 1; }
+.av[data-mood='sorpresa'] .av-todo { animation: av-salta .5s var(--av-sale) 1; }
+.av[data-mood='piensa'] .av-todo { animation: av-ladea 2.8s ease-in-out 3; }
+@keyframes av-brazo { 0%, 100% { transform: none; } 17%, 50%, 83% { transform: rotate(-4deg); } 33%, 67% { transform: rotate(3deg); } }
+@keyframes av-mano { 0%, 100% { transform: none; } 17%, 50%, 83% { transform: rotate(-11deg); } 33%, 67% { transform: rotate(9deg); } }
+@keyframes av-indica { 0%, 100% { transform: none; } 30%, 75% { transform: translateY(-3%) rotate(-3deg); } 52% { transform: translateY(1%); } }
+@keyframes av-rie { 0%, 100% { transform: none; } 20%, 60% { transform: translateY(1.6%) scaleY(.985); } 40%, 80% { transform: translateY(-.8%); } }
+@keyframes av-salta { 0%, 100% { transform: none; } 35% { transform: translateY(-3%) scaleY(1.02); } }
+@keyframes av-ladea { 0%, 100% { transform: none; } 50% { transform: rotate(1.4deg); } }
+
+/* Parpadeo: a destiempo para que no parezca un reloj, y para solo al rato (tres vueltas de 11 s). */
+.av-parpado, .av-habla { opacity: 0; }
+.av-parpado { animation: av-parpadea 11s step-end 3; }
+@keyframes av-parpadea { 0%, 11%, 38%, 40.6%, 77%, 100% { opacity: 0; } 9.8%, 36.8%, 39.4%, 75.8% { opacity: 1; } }
+/* Pensando mira para un lado y para el otro. */
+.av-otro { opacity: 0; }
+.av[data-mood='piensa'] .av-otro { animation: av-otro 2.8s step-end 3; }
+@keyframes av-otro { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+/* Hablar: la boca abre y cierra una vez por sílaba. */
+.av-habla[data-si='1'] { animation: av-habla 190ms step-end var(--silabas) 200ms; }
+@keyframes av-habla { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
+
+/* En la web las animaciones se ven siempre (decisión de Gael, 05/11/2026): acá no va la excepción de «reducir movimiento»
+   que sí tiene la copia del sistema. */

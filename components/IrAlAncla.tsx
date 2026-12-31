@@ -27,6 +27,9 @@ export function IrAlAncla() {
       tocada = false;
       html.classList.add("ancla");
       requestAnimationFrame(() => requestAnimationFrame(() => {
+        // Si está en una fila que se desliza de costado (las pantallitas, en el celular), también la acomoda.
+        const fila = el.closest<HTMLElement>("[data-fila]");
+        if (fila) fila.scrollLeft = el.offsetLeft - parseFloat(getComputedStyle(fila).scrollPaddingLeft || "0");
         window.scrollTo({ top: destino(el), behavior: suave ? "smooth" : "auto" });
         for (const ms of [900, 1800]) {
           timers.push(window.setTimeout(() => {

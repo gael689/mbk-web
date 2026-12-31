@@ -1,7 +1,7 @@
 import { FAQ } from "@/content/faq";
 import { SERVICIOS_CONSULTORIA } from "@/content/consultoria";
 import { INCLUYE_HOY, NOVEDADES } from "@/content/modulos";
-import { PRECIO_DESDE } from "@/content/planes";
+import { PRECIO_ACOMPANAMIENTO, PRECIO_DESDE } from "@/content/planes";
 import { PLANILLAS } from "@/content/planillas";
 import { GUIAS } from "@/content/guias";
 import { HERRAMIENTAS } from "@/content/herramientas";
@@ -53,7 +53,7 @@ const DATOS = `## Qué es y para quién
 - Problemas que resuelve: no saber si el negocio gana plata, no saber cuánto te deben, poner los precios a ojo, quedarse sin mercadería, no saber cuánta plata hay en caja, turnos que se pisan.
 - Hoy incluye: ${INCLUYE_HOY.join(", ").toLowerCase().replace("excel", "Excel")}.
 ${NOVEDADES.length ? `- Próximamente, todavía no disponible: ${NOVEDADES.join(", ").toLowerCase().replace("arca", "ARCA")}.\n` : ""}- Dos formas de usarlo: solo el sistema, o sistema + acompañamiento del equipo de MBK desde el panel de asesoría.
-- Costo: solo el sistema, desde ${PRECIO_DESDE} por mes. Con acompañamiento, el precio se arma según el negocio.
+- Costo: solo el sistema, desde ${PRECIO_DESDE} por mes. Con acompañamiento, ${PRECIO_ACOMPANAMIENTO.replace("tu negocio", "el negocio")}.
 - Prueba gratis: ${TRIAL_DAYS} días, sin tarjeta. También se puede pedir una demo antes de decidir.
 - Ubicación: Bahía Blanca, Buenos Aires, Argentina.
 - Contacto: WhatsApp ${WHATSAPP_DISPLAY} o el formulario de ${SITE_URL}/#probar`;

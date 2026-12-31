@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "@/content/iconos";
 import { TONO } from "@/content/modulos";
-import { COMO_EMPEZAR, PLANES, PREGUNTAS_PLANES } from "@/content/planes";
+import { A_MEDIDA, COMO_EMPEZAR, PLANES, PREGUNTAS_PLANES } from "@/content/planes";
+import { whatsappUrl } from "@/content/site";
+import { IconWhatsApp } from "./Marcas";
 import { EncabezadoSeccion } from "./Piezas";
 
-/* Página de planes: dos tarjetas con el precio, lo que incluye cada una, cómo empezar y preguntas cortas.
+/* Página de planes: dos tarjetas con el precio y lo que incluye cada una, la franja "A medida", cómo empezar y preguntas cortas.
  * Un solo botón principal por tarjeta (la prueba gratis). Poco texto. */
 export function TarjetasPlanes() {
   return (
-    <section className="section pt-0" aria-label="Planes">
+    <section id="planes" className="section pt-5" aria-label="Planes">
       <div className="wrap">
         <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
           {PLANES.map((p, i) => {
@@ -50,6 +52,18 @@ export function TarjetasPlanes() {
               </div>
             );
           })}
+        </div>
+
+        <div data-reveal id="plan-medida" className="mx-auto mt-5 flex max-w-4xl flex-col gap-5 rounded-[2rem] border-2 border-dashed border-ink/35 p-7 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="text-[1.6rem] font-extrabold leading-tight tracking-tight">{A_MEDIDA.nombre}</h2>
+            <p className="mt-1 font-semibold">{A_MEDIDA.frase}</p>
+            <p className="mt-1 text-muted">{A_MEDIDA.detalle}</p>
+          </div>
+          <a href={whatsappUrl("Hola, quiero cotizar el Sistema MBK a medida para mi negocio")} data-track="clic_whatsapp" target="_blank" rel="noopener noreferrer" className="btn btn-line shrink-0 self-start md:self-auto">
+            <IconWhatsApp className="h-5 w-5" />
+            Contanos qué necesitás
+          </a>
         </div>
 
         <div data-reveal className="card mx-auto mt-8 max-w-4xl p-6">
